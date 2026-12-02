@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRAGE</title>
+<meta name="description" content="MIRAGE is a student-run XR build-and-test lab for AR, VR and MR development — plus a build row, a device wall and a motion lab. Room XR-128.">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306060a'/%3E%3Cpath d='M12 44V20h7.5l12.5 15 12.5-15H52v24h-7V30.5L32 45 19 30.5V44z' fill='%23c8ff2e'/%3E%3Crect x='8' y='52' width='48' height='2' fill='%2335e7ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash__inner">
+    <p class="splash__mark">MIRAGE</p>
+    <p class="splash__line mono-label" id="splashLine">CALIBRATING TRACKING…</p>
+    <div class="splash__bar"><i id="splashBar"></i></div>
+    <p class="splash__pct mono-label"><span id="splashPct">00</span> / 100</p>
+  </div>
+</div>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="haze" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.055" numOctaves="1" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="14s" values="0.009 0.055;0.015 0.08;0.007 0.042;0.009 0.055" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- smooth liquid ripple for the hero wordmark (scale driven by pointer) -->
+    <filter id="warble" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="4" result="n">
+        <animate attributeName="baseFrequency" dur="9s" values="0.006 0.02;0.008 0.026;0.006 0.02" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="warbleDisp" in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="scrollbar-progress" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+<a class="skip" href="#lab">Skip to content</a>
+
+<!-- ══════════════ NAV ══════════════ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="MIRAGE home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 24" width="30" height="18"><path d="M2 22V2h5.4l8.6 11.4L24.6 2H30v20h-5V10.6L16 22 7.5 10.6V22z" fill="currentColor"/><rect x="2" y="0" width="36" height="1.5" fill="var(--cyan)" opacity=".8"/></svg>
+      </span>
+      <span class="brand__type">MIRAGE</span>
+      <span class="brand__tag">LAB&nbsp;/&nbsp;XR-128</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#lab" data-nav><span>01</span> The Lab</a>
+      <a href="#divisions" data-nav><span>02</span> Divisions</a>
+      <a href="#arsenal" data-nav><span>03</span> Arsenal</a>
+      <a href="#events" data-nav><span>04</span> Events</a>
+      <a href="#join" data-nav><span>05</span> Join</a>
+    </nav>
+
+    <div class="nav__right">
+      <span class="status" id="statusPill"><i class="dot"></i><b data-status-text>LAB OPEN</b></span>
+      <a href="/login" class="btn btn--sm">Log in / Sign up</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__grid">
+    <a href="#lab" data-nav><span>01</span> The Lab</a>
+    <a href="#divisions" data-nav><span>02</span> Divisions</a>
+    <a href="#arsenal" data-nav><span>03</span> Arsenal</a>
+    <a href="#events" data-nav><span>04</span> Events</a>
+    <a href="#join" data-nav><span>05</span> Join</a>
+    <a href="/login"><span>06</span> Log in</a>
+  </div>
+  <div class="drawer__foot">
+    <span>MON–SAT 09:30–17:30</span>
+    <span>ROOM B-214</span>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <canvas id="terrain" class="hero__terrain" aria-hidden="true"></canvas>
+  <div class="hero__vignette" aria-hidden="true"></div>
+
+  <div class="hero__grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero__motes" aria-hidden="true">
+    <span style="--mx:8%;--my:30%;--ms:3px;--md:11s;--mdl:-2s;--mc:#c8ff2e"></span>
+    <span style="--mx:18%;--my:65%;--ms:2px;--md:14s;--mdl:-9s;--mc:#edeae2;--mo:.5"></span>
+    <span style="--mx:30%;--my:22%;--ms:2px;--md:9s;--mdl:-5s;--mc:#35e7ff"></span>
+    <span style="--mx:42%;--my:72%;--ms:3px;--md:13s;--mdl:-7s;--mc:#c8ff2e;--mo:.6"></span>
+    <span style="--mx:55%;--my:28%;--ms:2px;--md:16s;--mdl:-11s;--mc:#edeae2;--mo:.45"></span>
+    <span style="--mx:63%;--my:60%;--ms:4px;--md:10s;--mdl:-4s;--mc:#35e7ff;--mo:.7"></span>
+    <span style="--mx:74%;--my:24%;--ms:2px;--md:12s;--mdl:-8s;--mc:#c8ff2e"></span>
+    <span style="--mx:84%;--my:55%;--ms:3px;--md:15s;--mdl:-6s;--mc:#edeae2;--mo:.5"></span>
+    <span style="--mx:90%;--my:78%;--ms:2px;--md:9.5s;--mdl:-3s;--mc:#ff2d7a;--mo:.6"></span>
+    <span style="--mx:12%;--my:82%;--ms:2px;--md:13.5s;--mdl:-10s;--mc:#35e7ff"></span>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__top">
+      <p class="mono-label">
+        <span class="idx">001</span>
+        <span>XR BUILD &amp; TEST LAB</span>
+      </p>
+      <p class="mono-label hero__est">EST. 2023 <i>/</i> CHAPTER No. 041</p>
+    </div>
+
+    <div class="wordmark" id="wordmark">
+      <div class="wordmark__main">
+        <h1 class="wordmark__word">MIRAGE</h1>
+      </div>
+      <div class="wordmark__reflect" aria-hidden="true">
+        <span class="wordmark__word wordmark__word--flip">MIRAGE</span>
+      </div>
+    </div>
+
+    <div class="hero__bottom">
+      <div class="hero__lede">
+        <p class="tagline">Where <em>imagination</em> meets reality.</p>
+        <p class="hero__copy">A student-run lab where AR, VR, XR and MR get built for real — and load-tested until something gives.</p>
+      </div>
+
+      <div class="hero__cta">
+        <a href="#lab" class="btn btn--fill">Enter the lab<i class="arr">↓</i></a>
+        <a href="#arsenal" class="btn">View arsenal</a>
+        <p class="mono-note">OPEN MON–SAT · 09:30–17:30 · CLOSED SUNDAY</p>
+        <a href="#lab" class="press-start">▸ PRESS START</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__rail mono-label" aria-hidden="true">
+    <span>LAT 12.9716</span><span>LON 77.5946</span><span>SIGNAL // STABLE</span>
+  </div>
+
+  <!-- floating pixel collectibles -->
+  <div aria-hidden="true">
+    <span class="coin-wrap coin-wrap--a">
+      <svg class="coin" viewBox="0 0 12 12" width="46" height="46">
+        <g fill="#ffb020">
+          <rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="8" height="1"/>
+          <rect x="1" y="2" width="10" height="1"/><rect x="0" y="3" width="12" height="6"/>
+          <rect x="1" y="9" width="10" height="1"/><rect x="2" y="10" width="8" height="1"/>
+          <rect x="4" y="11" width="4" height="1"/>
+        </g>
+        <rect x="3" y="2" width="6" height="1" fill="#ffd76a"/>
+        <rect x="5" y="4" width="2" height="4" fill="#8a5200"/>
+      </svg>
+    </span>
+    <span class="coin-wrap coin-wrap--b">
+      <svg class="coin" viewBox="0 0 12 12" width="38" height="38">
+        <g fill="#35e7ff">
+          <rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="8" height="1"/>
+          <rect x="1" y="2" width="10" height="1"/><rect x="0" y="3" width="12" height="6"/>
+          <rect x="1" y="9" width="10" height="1"/><rect x="2" y="10" width="8" height="1"/>
+          <rect x="4" y="11" width="4" height="1"/>
+        </g>
+        <rect x="3" y="2" width="6" height="1" fill="#b6f6ff"/>
+        <rect x="5" y="4" width="2" height="4" fill="#0b6b7a"/>
+      </svg>
+    </span>
+  </div>
+
+</section>
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__set">
+      <span>META QUEST 3 ×8</span><i>◆</i>
+      <span>VALVE INDEX KIT ×2</span><i>◆</i>
+      <span>HOLOLENS 2 ×2</span><i>◆</i>
+      <span>LIDAR TEST FLEET ×10</span><i>◆</i>
+      <span>BUILD ROW ×12</span><i>◆</i>
+      <span>VISION PRO ×2</span><i>◆</i>
+      <span>MOTION CAPTURE VOLUME</span><i>◆</i>
+      <span>PLAYTEST FRIDAY · 20:00</span><i>◆</i>
+      <span>UNREAL 5 / UNITY 6 / OPENXR</span><i>◆</i>
+    </div>
+    <div class="ticker__set">
+      <span>META QUEST 3 ×8</span><i>◆</i>
+      <span>VALVE INDEX KIT ×2</span><i>◆</i>
+      <span>HOLOLENS 2 ×2</span><i>◆</i>
+      <span>LIDAR TEST FLEET ×10</span><i>◆</i>
+      <span>BUILD ROW ×12</span><i>◆</i>
+      <span>VISION PRO ×2</span><i>◆</i>
+      <span>MOTION CAPTURE VOLUME</span><i>◆</i>
+      <span>PLAYTEST FRIDAY · 20:00</span><i>◆</i>
+      <span>UNREAL 5 / UNITY 6 / OPENXR</span><i>◆</i>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ STATS ══════════════ -->
+<section class="stats" aria-label="Lab at a glance">
+  <div class="stat" data-reveal>
+    <span class="stat__num" data-count="240" data-suffix="+">0</span>
+    <span class="stat__lbl">Active members</span>
+    <span class="stat__sub mono-label">ACROSS 4 DIVISIONS</span>
+  </div>
+  <div class="stat" data-reveal>
+    <span class="stat__num" data-count="18">0</span>
+    <span class="stat__lbl">VR / MR headsets</span>
+    <span class="stat__sub mono-label">CHARGED &amp; SIGNED OUT</span>
+  </div>
+  <div class="stat" data-reveal>
+    <span class="stat__num" data-count="12">0</span>
+    <span class="stat__lbl">Build workstations</span>
+    <span class="stat__sub mono-label">RTX 4070 · 64GB</span>
+  </div>
+  <div class="stat" data-reveal>
+    <span class="stat__num" data-count="68">0</span>
+    <span class="stat__lbl">Hours open / week</span>
+    <span class="stat__sub mono-label">BENCH TIME, NOT MEETING TIME</span>
+  </div>
+</section>
+
+<!-- ══════════════ 01 · THE LAB ══════════════ -->
+<section class="sec" id="lab">
+  <div class="sec__head" data-reveal>
+    <span class="sec__num">01</span>
+    <span class="sec__rule"></span>
+    <span class="sec__title">The Lab</span>
+    <span class="sec__meta mono-label">ROOM XR-128 · ENGINEERING BLOCK</span>
+  </div>
+
+  <div class="lab__grid">
+    <div class="lab__intro" data-reveal>
+      <h2 class="h-display">One room.<br>Four ways out of it.</h2>
+      <p>XR-128 is 180&nbsp;m² of blackout-curtained floor, a tracked capture volume we measured twice and still argue about, and enough outlets that we stopped counting them.</p>
+      <p>It runs on three rules: sign the sheet, sign the gear back in, and nobody eats near the headsets.</p>
+      <ul class="ticks">
+        <li>No booking queues — the board is first-come</li>
+        <li>Every headset gets sanitised between sessions</li>
+        <li>Bring a build, leave with feedback</li>
+      </ul>
+    </div>
+
+    <div class="lab__spec" data-reveal>
+      <table class="spec">
+        <caption class="mono-label">FACILITY SPECIFICATION</caption>
+        <tbody>
+          <tr><th scope="row">Floor area</th><td>180 m²</td></tr>
+          <tr><th scope="row">Tracked volume</th><td>6.0 × 4.2 m</td></tr>
+          <tr><th scope="row">Workstations</th><td>12</td></tr>
+          <tr><th scope="row">VR / MR units</th><td>18</td></tr>
+          <tr><th scope="row">Power</th><td>3 × 32A circuits</td></tr>
+          <tr><th scope="row">Network</th><td>2.5 GbE + Wi-Fi 6E</td></tr>
+          <tr><th scope="row">Access</th><td>Badge + onboarding</td></tr>
+          <tr><th scope="row">House rule</th><td>Gear back by 21:45</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Floor plan -->
+  <figure class="plan" data-reveal>
+    <figcaption class="mono-label">FIG. 01 — XR-128 FLOOR PLAN <i>/</i> NOT TO SCALE</figcaption>
+    <div class="plan__box">
+      <svg viewBox="0 0 900 460" role="img" aria-label="Schematic floor plan of lab XR-128 showing the XR bay, capture volume, device wall, build row and motion lab">
+        <g class="plan__grid">
+          <path d="M0 40H900M0 100H900M0 160H900M0 220H900M0 280H900M0 340H900M0 400H900"/>
+          <path d="M60 0V460M160 0V460M260 0V460M360 0V460M460 0V460M560 0V460M660 0V460M760 0V460M860 0V460"/>
+        </g>
+
+        <!-- outer wall -->
+        <rect class="plan__wall" x="40" y="30" width="820" height="400"/>
+
+        <!-- XR BAY (left) -->
+        <rect class="plan__zone plan__zone--hot" x="40" y="30" width="420" height="270"/>
+        <text class="plan__t" x="66" y="66">XR BAY</text>
+        <text class="plan__s" x="66" y="88">AR / VR / MR DEVELOPMENT</text>
+
+        <!-- capture volume -->
+        <rect class="plan__dash" x="120" y="120" width="250" height="150"/>
+        <text class="plan__s plan__s--mid" x="140" y="200">TRACKED VOLUME</text>
+        <text class="plan__s plan__s--mid" x="140" y="220">6.0 × 4.2 m</text>
+        <circle class="plan__pt" cx="130" cy="130" r="5"/><circle class="plan__pt" cx="360" cy="130" r="5"/>
+        <circle class="plan__pt" cx="130" cy="260" r="5"/><circle class="plan__pt" cx="360" cy="260" r="5"/>
+
+        <!-- CHARGE / STORE -->
+        <rect class="plan__zone" x="40" y="300" width="210" height="130"/>
+        <text class="plan__t plan__t--s" x="60" y="336">CHARGE &amp; STORE</text>
+        <text class="plan__s" x="60" y="356">18 UNITS · 4 DEV KITS</text>
+
+        <!-- MOTION LAB -->
+        <rect class="plan__zone" x="250" y="300" width="210" height="130"/>
+        <text class="plan__t plan__t--s" x="268" y="336">MOTION LAB</text>
+        <text class="plan__s" x="268" y="356">4 RIGS · WHEEL + HOTAS</text>
+
+        <!-- DEVICE WALL -->
+        <rect class="plan__zone plan__zone--hot" x="460" y="30" width="400" height="170"/>
+        <text class="plan__t" x="486" y="66">DEVICE WALL</text>
+        <text class="plan__s" x="486" y="88">16 SLOTS · WIPED DAILY</text>
+
+        <!-- BUILD ROW -->
+        <rect class="plan__zone plan__zone--hot" x="460" y="200" width="400" height="230"/>
+        <text class="plan__t" x="486" y="236">BUILD ROW</text>
+        <text class="plan__s" x="486" y="258">12 SEATS · 2.5 GbE</text>
+        <g class="plan__seats">
+          <rect x="486" y="286" width="44" height="26"/><rect x="546" y="286" width="44" height="26"/>
+          <rect x="606" y="286" width="44" height="26"/><rect x="666" y="286" width="44" height="26"/>
+          <rect x="726" y="286" width="44" height="26"/><rect x="786" y="286" width="44" height="26"/>
+          <rect x="486" y="346" width="44" height="26"/><rect x="546" y="346" width="44" height="26"/>
+          <rect x="606" y="346" width="44" height="26"/><rect x="666" y="346" width="44" height="26"/>
+          <rect x="726" y="346" width="44" height="26"/><rect x="786" y="346" width="44" height="26"/>
+        </g>
+
+        <!-- door -->
+        <path class="plan__door" d="M460 430v-70"/>
+        <path class="plan__swing" d="M460 360a70 70 0 0 1 70 70"/>
+        <text class="plan__s plan__s--rot" x="546" y="416">ENTRY →</text>
+
+        <!-- dimension -->
+        <path class="plan__dim" d="M40 452H392M478 452H860M40 444v16M860 444v16"/>
+        <text class="plan__s" x="435" y="456" text-anchor="middle">14.2 m</text>
+      </svg>
+    </div>
+  </figure>
+</section>
+
+<!-- ══════════════ 02 · DIVISIONS ══════════════ -->
+<section class="sec" id="divisions">
+  <div class="sec__head" data-reveal>
+    <span class="sec__num">02</span>
+    <span class="sec__rule"></span>
+    <span class="sec__title">Divisions</span>
+    <span class="sec__meta mono-label">PICK ONE · SWITCH ANY TIME</span>
+  </div>
+
+  <h2 class="h-display h-display--wide" data-reveal>Four divisions.<br><span class="stroke">No spectators.</span></h2>
+
+  <div class="divs">
+    <article class="div" data-reveal style="--i:0">
+      <div class="div__top">
+        <span class="div__n">01</span>
+        <span class="div__kind mono-label">DEVELOPMENT</span>
+      </div>
+      <h3 class="div__name" data-text="XR LAB">XR LAB</h3>
+      <p class="div__desc">AR, VR, MR and everything in between. Unity and Unreal projects, OpenXR plumbing, hand and eye tracking, passthrough MR — then a playtest of whatever we shipped that week.</p>
+      <ul class="chips">
+        <li>UNITY 6</li><li>UNREAL 5</li><li>OPENXR</li><li>BLENDER</li><li>SHADER GRAPH</li>
+      </ul>
+      <p class="div__stat mono-label"><i class="dot dot--acid"></i>12 MEMBERS · BUILD NIGHT WED 19:00</p>
+    </article>
+
+    <article class="div" data-reveal style="--i:1">
+      <div class="div__top">
+        <span class="div__n">02</span>
+        <span class="div__kind mono-label">TESTING</span>
+      </div>
+      <h3 class="div__name" data-text="DEVICE WALL">DEVICE&nbsp;WALL</h3>
+      <p class="div__desc">Every headset, phone and tablet we certify builds against — racked, charged and wiped between sessions. Friday playtests run here: strangers break your build so your friends don't have to.</p>
+      <ul class="chips">
+        <li>18 HEADSETS</li><li>LIDAR FLEET</li><li>WIPED DAILY</li><li>16 SLOTS</li><li>BOOKABLE</li>
+      </ul>
+      <p class="div__stat mono-label"><i class="dot dot--cyan"></i>18 UNITS · PLAYTEST FRI 20:00</p>
+    </article>
+
+    <article class="div" data-reveal style="--i:2">
+      <div class="div__top">
+        <span class="div__n">03</span>
+        <span class="div__kind mono-label">BUILD</span>
+      </div>
+      <h3 class="div__name" data-text="BUILD ROW">BUILD ROW</h3>
+      <p class="div__desc">Twelve workstations that exist to compile, profile and suffer. Lightmap bakes, frame-time graphs, and two headless nodes that turn a Friday commit into a Monday demo.</p>
+      <ul class="chips">
+        <li>RTX 4070</li><li>64GB</li><li>PERF LAB</li><li>2 BUILD NODES</li><li>2.5 GbE</li>
+      </ul>
+      <p class="div__stat mono-label"><i class="dot dot--acid"></i>12 SEATS · PERF PASS THU 18:00</p>
+    </article>
+
+    <article class="div" data-reveal style="--i:3">
+      <div class="div__top">
+        <span class="div__n">04</span>
+        <span class="div__kind mono-label">MOTION</span>
+      </div>
+      <h3 class="div__name" data-text="MOTION LAB">MOTION LAB</h3>
+      <p class="div__desc">Haptics, locomotion and the fine art of not making people sick. Wheel, HOTAS and a motion platform — all instrumented, all measuring what your build does to a human.</p>
+      <ul class="chips">
+        <li>DIRECT DRIVE</li><li>HOTAS</li><li>MOTION RIG</li><li>HAPTICS</li><li>COMFORT LAB</li>
+      </ul>
+      <p class="div__stat mono-label"><i class="dot dot--mag"></i>4 RIGS · BOOK ON THE BOARD</p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ 03 · ARSENAL ══════════════ -->
+<section class="sec sec--tight" id="arsenal">
+  <div class="sec__head" data-reveal>
+    <span class="sec__num">03</span>
+    <span class="sec__rule"></span>
+    <span class="sec__title">Arsenal</span>
+    <span class="sec__meta mono-label">LIVE INVENTORY · SYNCED 09:14</span>
+  </div>
+
+  <div class="ars__head" data-reveal>
+    <h2 class="h-display">Everything on the shelf<span class="acid">.</span><br><span class="stroke">And who has it.</span></h2>
+    <div class="filters" role="tablist" aria-label="Filter inventory">
+      <button class="filter is-on" role="tab" aria-selected="true" data-filter="all">All <b>18</b></button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="xr">XR</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="device">Device</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="build">Build</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="motion">Motion</button>
+    </div>
+  </div>
+
+  <div class="ars__wrap" data-reveal>
+    <table class="ars" id="arsenalTable">
+      <thead>
+        <tr><th>Item</th><th>Model</th><th class="num">Qty</th><th>Bay</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr data-cat="xr"><td>VR headset</td><td>Meta Quest 3</td><td class="num">08</td><td>XR Bay</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="xr"><td>VR headset</td><td>Valve Index Kit</td><td class="num">02</td><td>XR Bay</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="xr"><td>Dev unit</td><td>Quest 2 (dev flashed)</td><td class="num">04</td><td>Charge</td><td><span class="pill pill--use">In use</span></td></tr>
+        <tr data-cat="xr"><td>MR headset</td><td>Microsoft HoloLens 2</td><td class="num">02</td><td>XR Bay</td><td><span class="pill pill--wait">Booking</span></td></tr>
+        <tr data-cat="xr"><td>AR glasses</td><td>Magic Leap 2</td><td class="num">01</td><td>Service</td><td><span class="pill pill--bad">Service</span></td></tr>
+        <tr data-cat="xr"><td>Tracking</td><td>Vive Base Station 2.0</td><td class="num">06</td><td>Ceiling</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="xr"><td>Capture</td><td>4-cam motion capture</td><td class="num">01</td><td>Volume</td><td><span class="pill pill--wait">Booking</span></td></tr>
+        <tr data-cat="device"><td>MR headset</td><td>Vision Pro</td><td class="num">02</td><td>Wall</td><td><span class="pill pill--wait">Booking</span></td></tr>
+        <tr data-cat="device"><td>Test phone</td><td>Pixel 8 · ARCore</td><td class="num">04</td><td>Wall</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="device"><td>Test phone</td><td>iPhone 15 Pro · LiDAR</td><td class="num">04</td><td>Wall</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="device"><td>Tablet</td><td>iPad Pro · LiDAR</td><td class="num">02</td><td>Wall</td><td><span class="pill pill--use">In use</span></td></tr>
+        <tr data-cat="device"><td>Preview monitor</td><td>27" 4K reference</td><td class="num">04</td><td>Wall</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="build"><td>Workstation</td><td>RTX 4070 · 64GB</td><td class="num">12</td><td>Row</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="build"><td>Build node</td><td>Mac mini · visionOS</td><td class="num">02</td><td>Row</td><td><span class="pill pill--wait">Booking</span></td></tr>
+        <tr data-cat="motion"><td>Wheel base</td><td>Direct drive · 8Nm</td><td class="num">04</td><td>Motion</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="motion"><td>Pedals</td><td>Load cell · 3-pedal</td><td class="num">04</td><td>Motion</td><td><span class="pill pill--ok">Ready</span></td></tr>
+        <tr data-cat="motion"><td>Flight stick</td><td>VKB HOTAS pair</td><td class="num">02</td><td>Motion</td><td><span class="pill pill--use">In use</span></td></tr>
+        <tr data-cat="motion"><td>Motion</td><td>2-DOF motion platform</td><td class="num">01</td><td>Motion</td><td><span class="pill pill--wait">Booking</span></td></tr>
+      </tbody>
+    </table>
+    <p class="ars__empty mono-label" id="arsEmpty" hidden>NO ITEMS IN THIS BAY</p>
+  </div>
+
+  <div class="legend mono-label" data-reveal>
+    <span><i class="pill pill--ok">Ready</i> on the shelf</span>
+    <span><i class="pill pill--use">In use</i> signed out</span>
+    <span><i class="pill pill--wait">Booking</i> reserved blocks</span>
+    <span><i class="pill pill--bad">Service</i> with a technician</span>
+  </div>
+</section>
+
+<!-- ══════════════ 04 · EVENTS ══════════════ -->
+<section class="sec" id="events">
+  <div class="sec__head" data-reveal>
+    <span class="sec__num">04</span>
+    <span class="sec__rule"></span>
+    <span class="sec__title">Events</span>
+    <span class="sec__meta mono-label">RECURRING · UPDATED WEEKLY</span>
+  </div>
+
+  <div class="ev__grid">
+    <div class="ev__list" data-reveal>
+      <h2 class="h-display h-display--sm">What's on<br>the board<span class="acid">.</span></h2>
+
+      <ol class="sched">
+        <li><span class="sched__d">MON</span><span class="sched__t">17:00</span><span class="sched__n">XR Dev Circle</span><span class="sched__w mono-label">XR BAY</span></li>
+        <li><span class="sched__d">TUE</span><span class="sched__t">18:00</span><span class="sched__n">Art &amp; Pipeline</span><span class="sched__w mono-label">XR BAY</span></li>
+        <li class="is-hot"><span class="sched__d">WED</span><span class="sched__t">19:00</span><span class="sched__n">Build Night</span><span class="sched__w mono-label">XR BAY</span></li>
+        <li><span class="sched__d">THU</span><span class="sched__t">18:00</span><span class="sched__n">Perf Pass</span><span class="sched__w mono-label">ROW</span></li>
+        <li class="is-hot"><span class="sched__d">FRI</span><span class="sched__t">20:00</span><span class="sched__n">Playtest Friday</span><span class="sched__w mono-label">ALL BAYS · 16 SLOTS</span></li>
+        <li><span class="sched__d">SAT</span><span class="sched__t">12:00</span><span class="sched__n">Demo Day</span><span class="sched__w mono-label">VOLUME · OPEN STAGE</span></li>
+      </ol>
+    </div>
+
+    <aside class="feature" data-reveal>
+      <div class="feature__glow" aria-hidden="true"></div>
+      <p class="mono-label feature__kick"><i class="dot dot--mag"></i> FLAGSHIP · REGISTRATION OPEN</p>
+      <p class="feature__code">MIRAGE JAM <b>// 04</b></p>
+      <p class="feature__line">48 hours.<br>One headset each.<br><span class="stroke">No sleep.</span></p>
+      <div class="feature__date">
+        <span class="feature__d">13–15</span>
+        <span class="feature__m">NOV<br>2026</span>
+      </div>
+      <div class="count" id="jamCount" aria-label="Countdown to Mirage Jam 04">
+        <div><b data-cd="d">00</b><span>DAYS</span></div>
+        <div><b data-cd="h">00</b><span>HRS</span></div>
+        <div><b data-cd="m">00</b><span>MIN</span></div>
+        <div><b data-cd="s">00</b><span>SEC</span></div>
+      </div>
+      <ul class="feature__meta mono-label">
+        <li>60 SEATS</li><li>XR ONLY</li><li>MENTORS ON SITE</li><li>FREE ENTRY</li>
+      </ul>
+      <a href="#join" class="btn btn--fill btn--full">Reserve a seat<i class="arr">→</i></a>
+
+      <div class="feature__also">
+        <p class="mono-label">ALSO ON THE BOARD</p>
+        <p><b>09 OCT</b> Passthrough Jam — 6 hours, MR only</p>
+        <p><b>24 OCT</b> Shader Clinic — bring a broken material</p>
+        <p><b>07 NOV</b> Portfolio Review — XR industry guests</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ══════════════ 05 · JOIN ══════════════ -->
+<section class="sec" id="join">
+  <div class="sec__head" data-reveal>
+    <span class="sec__num">05</span>
+    <span class="sec__rule"></span>
+    <span class="sec__title">Join</span>
+    <span class="sec__meta mono-label">ROLLING ADMISSION</span>
+  </div>
+
+  <div class="join__grid">
+    <div class="join__left" data-reveal>
+      <h2 class="h-display">The door's open.<br><span class="stroke">Bring an idea.</span></h2>
+
+      <ol class="steps">
+        <li>
+          <span class="steps__n">01</span>
+          <div><h4>Show up</h4><p>Open lab hours, no permission needed to look around. Walk in, ask for whoever's on bench duty.</p></div>
+        </li>
+        <li>
+          <span class="steps__n">02</span>
+          <div><h4>Onboard</h4><p>One 45-minute session: safety, gear handling, the booking board. Once, ever.</p></div>
+        </li>
+        <li>
+          <span class="steps__n">03</span>
+          <div><h4>Check out</h4><p>Badge, bench, kit. Book a headset for up to 72 hours and test it where your users actually are.</p></div>
+        </li>
+      </ol>
+
+      <dl class="info">
+        <div><dt class="mono-label">LOCATION</dt><dd>Room XR-128, Engineering Block<br>North campus, ground floor</dd></div>
+        <div><dt class="mono-label">HOURS</dt><dd>Mon–Sat 09:30–17:30<br>Sunday closed</dd></div>
+        <div><dt class="mono-label">EMAIL</dt><dd><a href="mailto:lab@mirage.club">lab@mirage.club</a></dd></div>
+        <div><dt class="mono-label">FIND US</dt><dd><a href="#join">Discord</a> · <a href="#join">Instagram</a> · <a href="#join">GitHub</a></dd></div>
+      </dl>
+    </div>
+
+    <div class="join__right" data-reveal>
+      <form class="form" id="joinForm" novalidate>
+        <div class="form__bar mono-label">
+          <span>ACCESS REQUEST</span>
+          <span class="form__id">FRM-041</span>
+        </div>
+
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Ada Okonkwo" required>
+        </div>
+
+        <div class="field">
+          <label for="f-mail">Campus email</label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@campus.edu" required>
+        </div>
+
+        <div class="field">
+          <label for="f-div">Division you're after</label>
+          <div class="select">
+            <select id="f-div" name="division">
+              <option>XR LAB — AR / VR / MR development</option>
+              <option>BUILD ROW — profiling, builds &amp; tooling</option>
+              <option>DEVICE WALL — testing &amp; playtests</option>
+              <option>MOTION LAB — haptics &amp; comfort testing</option>
+              <option>Not sure yet — show me everything</option>
+            </select>
+            <i aria-hidden="true">▾</i>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">What do you want to build or break? <span class="opt">optional</span></label>
+          <textarea id="f-msg" name="msg" rows="3" placeholder="A passthrough MR measuring tool. It drifts. Help."></textarea>
+        </div>
+
+        <button class="btn btn--fill btn--full" type="submit">Request access<i class="arr">→</i></button>
+        <p class="form__note mono-label">WE REPLY WITHIN 48H · NO FEE FOR ENROLLED STUDENTS</p>
+
+        <div class="form__ok" id="formOk" hidden>
+          <span class="form__okmark">✓</span>
+          <p><b>Transmission received.</b><br>Check your inbox — onboarding slots go out every Monday.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="foot">
+  <div class="foot__word" aria-hidden="true">MIRAGE</div>
+
+  <div class="foot__grid">
+    <div class="foot__col foot__col--wide">
+      <p class="foot__tag">Where <em>imagination</em> meets reality.</p>
+      <p class="foot__blurb">MIRAGE is a student-run XR build-and-test lab. Development on one side of the room; the test fleet, the build row and the motion lab on the other.</p>
+    </div>
+    <div class="foot__col">
+      <p class="mono-label">SECTIONS</p>
+      <a href="#lab">The Lab</a><a href="#divisions">Divisions</a><a href="#arsenal">Arsenal</a><a href="#events">Events</a><a href="#join">Join</a>
+    </div>
+    <div class="foot__col">
+      <p class="mono-label">BAYS</p>
+      <span>XR Bay</span><span>Build Row</span><span>Device Wall</span><span>Motion Lab</span><span>Capture Volume</span>
+    </div>
+    <div class="foot__col">
+      <p class="mono-label">CONTACT</p>
+      <a href="mailto:lab@mirage.club">lab@mirage.club</a>
+      <span>Room XR-128, Engineering Block</span>
+      <span>Mon–Sat 09:30–17:30</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+
+  <div class="ticker ticker--foot" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__set">
+        <span>MIRAGE</span><i>◆</i><span>XR-128</span><i>◆</i><span>BUILD</span><i>◆</i><span>TEST</span><i>◆</i><span>XR</span><i>◆</i><span>PLAYTEST FRIDAY</span><i>◆</i>
+      </div>
+      <div class="ticker__set">
+        <span>MIRAGE</span><i>◆</i><span>XR-128</span><i>◆</i><span>BUILD</span><i>◆</i><span>TEST</span><i>◆</i><span>XR</span><i>◆</i><span>PLAYTEST FRIDAY</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot__bar mono-label">
+    <span>© 2026 MIRAGE XR BUILD &amp; TEST LAB</span>
+    <span class="foot__ver">V.2.4.0 <i>/</i> BUILD 20260925</span>
+    <span id="labClock">LAB TIME --:--:--</span>
+    <span>BUILT IN XR-128, NOT IN A TEMPLATE</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

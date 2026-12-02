@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRAGE — Portal</title>
+<meta name="description" content="MIRAGE lab member portal.">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306060a'/%3E%3Cpath d='M12 44V20h7.5l12.5 15 12.5-15H52v24h-7V30.5L32 45 19 30.5V44z' fill='%23c8ff2e'/%3E%3Crect x='8' y='52' width='48' height='2' fill='%2335e7ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/auth.css">
+</head>
+<body data-role="student">
+
+<div class="bgfx" aria-hidden="true">
+  <i class="orb orb--acid"></i>
+  <i class="orb orb--cyan"></i>
+  <i class="orb orb--mag"></i>
+  <i class="grid"></i>
+</div>
+
+<header class="authTop">
+  <span class="mark" aria-hidden="true">
+    <svg viewBox="0 0 40 24" width="30" height="18"><path d="M2 22V2h5.4l8.6 11.4L24.6 2H30v20h-5V10.6L16 22 7.5 10.6V22z" fill="currentColor"/></svg>
+  </span>
+  <span>MIRAGE</span>
+  <small>MEMBER PORTAL</small>
+  <span class="sp"></span>
+  <a class="back" href="/">← Back to site</a>
+</header>
+
+<div class="gate" id="pwGate" hidden>
+  <div class="card gate__card">
+    <div class="card__kick mono-label"><span id="gateKick">PASSWORD RESET REQUIRED</span><span>B-214</span></div>
+    <h1 id="gateTitle">Set your password</h1>
+    <p class="blurb" id="gateMsg"></p>
+    <form id="gateForm" novalidate>
+      <div class="field">
+        <label for="gateCurrent">Temporary password</label>
+        <input id="gateCurrent" name="currentPassword" type="password" autocomplete="current-password" placeholder="MRG-XXXX-XXXX" required>
+      </div>
+      <div class="field">
+        <label for="gateNew">New password</label>
+        <input id="gateNew" name="newPassword" type="password" autocomplete="new-password" placeholder="at least 8 characters" minlength="8" required>
+      </div>
+      <div class="field">
+        <label for="gateNew2">Confirm new password</label>
+        <input id="gateNew2" type="password" autocomplete="new-password" placeholder="repeat it" required>
+      </div>
+      <p class="err" id="gateErr"></p>
+      <div class="btnrow">
+        <button class="btn" type="submit" id="gateSave">Save password</button>
+        <button class="btn btn--ghost" type="button" id="gateLogout">Log out</button>
+      </div>
+    </form>
+    <div class="btnrow" id="gateVerifyRow" hidden>
+      <button class="btn btn--ghost" type="button" id="gateLogout2">Log out</button>
+    </div>
+  </div>
+</div>
+
+<main class="authWrap">
+  <div class="card">
+    <div class="card__kick mono-label"><span id="portalKick">SESSION ACTIVE</span><span>B-214</span></div>
+    <div class="who">
+      <span class="avatar" id="avatar" aria-hidden="true">?</span>
+      <div>
+        <h2 id="whoName">…</h2>
+        <span class="badge" id="whoRole">…</span>
+      </div>
+    </div>
+    <dl class="kv">
+      <div><dt>Username</dt><dd id="whoUser">…</dd></div>
+      <div><dt>Email</dt><dd id="whoEmail">…</dd></div>
+      <div><dt>Role</dt><dd id="whoRoleRow">…</dd></div>
+    </dl>
+    <p class="blurb" id="roleBlurb"></p>
+    <div class="btnrow">
+      <a class="btn btn--ghost" href="/">Back to site</a>
+      <button class="btn" type="button" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+
+  <div class="card adminCard" id="adminCard" hidden>
+    <div class="card__kick mono-label"><span>FACULTY ACCESS</span><span>ROOT ONLY</span></div>
+    <h1>Add faculty</h1>
+    <p class="blurb">Invite a faculty member — they receive an email with a temporary password and a verification link, then set their own password.</p>
+    <form id="facForm" novalidate>
+      <div class="field">
+        <label for="facName">Full name</label>
+        <input id="facName" type="text" placeholder="Dr. Jane Smith" maxlength="80" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="facEmail">Email address</label>
+        <input id="facEmail" type="email" placeholder="jane@college.edu" autocomplete="email" required>
+      </div>
+      <p class="err" id="facErr"></p>
+      <p class="ok" id="facOk" hidden></p>
+      <div class="btnrow">
+        <button class="btn" type="submit" id="facSend">Send invite</button>
+      </div>
+    </form>
+    <p class="sub mono-label" id="facCount">FACULTY — 0</p>
+    <table class="ftab">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Status</th><th>Joined</th></tr>
+      </thead>
+      <tbody id="facRows">
+        <tr><td colspan="4" class="ftab__empty">No faculty invited yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="authFoot mono-label">
+  <span>© 2026 MIRAGE XR BUILD &amp; TEST LAB</span>
+  <span id="portalFoot">SIGNED IN · B-214</span>
+</footer>
+
+<script src="/firebase.src.js"></script>
+<script type="module" src="/firebase.js"></script>
+<script src="/portal.js"></script>
+</body>
+</html>

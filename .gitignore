@@ -1,0 +1,23 @@
+node_modules/
+.env
+dist/
+*.log
+.DS_Store
+.firebase/
+server/outbox/
+server/uploads/
+
+# Firebase service-account keys must never be committed
+serviceAccountKey.json
+*-key.json
+*service-account*.json
+
+server/database/mirage.db
+server/database/mirage.db-*
+server/database/backups/
+server/uploads/**/*.png
+server/uploads/**/*.jpg
+server/uploads/**/*.jpeg
+server/uploads/**/*.webp
+server/uploads/**/*.gif
+!server/uploads/**/.gitkeep

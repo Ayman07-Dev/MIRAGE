@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRAGE — Verify email</title>
+<meta name="description" content="MIRAGE portal email verification.">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306060a'/%3E%3Cpath d='M12 44V20h7.5l12.5 15 12.5-15H52v24h-7V30.5L32 45 19 30.5V44z' fill='%23c8ff2e'/%3E%3Crect x='8' y='52' width='48' height='2' fill='%2335e7ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/auth.css">
+</head>
+<body data-role="student">
+
+<div class="bgfx" aria-hidden="true">
+  <i class="orb orb--acid"></i>
+  <i class="orb orb--cyan"></i>
+  <i class="orb orb--mag"></i>
+  <i class="grid"></i>
+</div>
+
+<header class="authTop">
+  <span class="mark" aria-hidden="true">
+    <svg viewBox="0 0 40 24" width="30" height="18"><path d="M2 22V2h5.4l8.6 11.4L24.6 2H30v20h-5V10.6L16 22 7.5 10.6V22z" fill="currentColor"/></svg>
+  </span>
+  <span>MIRAGE</span>
+  <small>EMAIL VERIFICATION</small>
+  <span class="sp"></span>
+  <a class="back" href="/">← Back to site</a>
+</header>
+
+<main class="authWrap">
+  <div class="card">
+    <div class="card__kick mono-label"><span id="vKick">VERIFYING…</span><span>B-214</span></div>
+    <h1 id="vTitle">Checking your link</h1>
+    <p class="blurb" id="vMsg">One moment while we verify your email address.</p>
+    <div class="btnrow">
+      <a class="btn" id="vGo" href="/login" hidden>Go to login</a>
+      <a class="btn btn--ghost" href="/">Back to site</a>
+    </div>
+  </div>
+</main>
+
+<footer class="authFoot mono-label">
+  <span>© 2026 MIRAGE XR BUILD &amp; TEST LAB</span>
+  <span>VERIFY · B-214</span>
+</footer>
+
+<script>
+(function () {
+  var kick = document.getElementById('vKick');
+  var title = document.getElementById('vTitle');
+  var msg = document.getElementById('vMsg');
+  var go = document.getElementById('vGo');
+  var token = new URLSearchParams(location.search).get('token') || '';
+
+  function fail(text) {
+    kick.textContent = 'VERIFICATION FAILED';
+    title.textContent = 'Link not accepted';
+    msg.textContent = text;
+  }
+
+  if (!token) {
+    fail('This link is missing its verification token. Open the link from your email exactly as it was sent.');
+    return;
+  }
+
+  fetch('/api/auth/verify-email?token=' + encodeURIComponent(token))
+    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (res) {
+      if (!res.ok) { fail(res.d.error || 'Verification failed. Please contact the admin.'); return; }
+      kick.textContent = 'EMAIL VERIFIED';
+      title.textContent = 'You are verified';
+      msg.textContent = (res.d.message || 'Email verified.') + ' Next: sign in with your temporary password, then choose your own.';
+      go.hidden = false;
+    })
+    .catch(function () {
+      fail('Could not reach the server. Check your connection and try again.');
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/serviceAccountKey.json",
+      "**/outbox/**",
+      "**/uploads/**",
+      "server/**",
+      "scripts/**"
+    ],
+    "cleanUrls": false,
+    "trailingSlash": false,
+    "rewrites": [
+      {
+        "source": "**",
+        "function": {
+          "functionId": "api",
+          "region": "asia-south1"
+        }
+      }
+    ]
+  },
+  "functions": {
+    "source": "server",
+    "codebase": "default",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "*.log",
+      ".env",
+      ".env.*",
+      "serviceAccountKey.json",
+      "outbox",
+      "uploads",
+      "run.log",
+      "run.err.log"
+    ]
+  }
+}

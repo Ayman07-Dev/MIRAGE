@@ -1,0 +1,1746 @@
+Create a premium, futuristic, highly interactive website for **MIRAGE**, a university-level **AR/VR/Immersive Technology Club**.
+
+MIRAGE is a student-driven technology community focused on augmented reality, virtual reality, mixed reality, spatial computing, 3D experiences, game development, computer vision, immersive design, and emerging technologies.
+
+The website should NOT look like a generic corporate website or a typical college club page. It should feel like entering an **immersive digital environment** — sleek, mysterious, futuristic, creative, and technologically advanced while still being professional enough for an official university organization.
+
+## 1. Overall Visual Identity
+
+Website name:
+
+**MIRAGE**
+
+Primary tagline:
+
+**“Beyond Reality.”**
+
+Alternative supporting line:
+
+**“Imagine. Create. Experience.”**
+
+Visual concept:
+
+The entire website should represent the idea of a **mirage** — something that appears, shifts, bends perception, and makes reality feel different.
+
+Use:
+
+* Premium glassmorphism
+* Translucent glass panels
+* Frosted glass
+* Subtle blur
+* Depth and layered surfaces
+* Soft glowing edges
+* Reflections
+* Light refraction
+* Subtle distortion effects
+* Floating particles
+* Smooth gradients
+* Spatial animations
+* Parallax movement
+* Micro-interactions
+* Smooth page transitions
+
+The website should feel like a combination of:
+
+**Apple-level minimalism + futuristic spatial computing interface + premium university innovation lab.**
+
+Do NOT overuse neon colors or make it look like a gaming website.
+
+---
+
+# 2. Color System
+
+### Dark Mode — Primary
+
+Use:
+
+* Night Black: `#0B0B0D`
+* Deep Black: `#151515`
+* Burgundy: `#93032E`
+* Dark Burgundy: `#5C0A21`
+* Soft White: `#F5F5F5`
+* Muted White: `#A7A7A7`
+
+Use burgundy primarily for:
+
+* Active navigation
+* Buttons
+* Glowing accents
+* Hover states
+* Important highlights
+* Interactive elements
+
+Avoid making the entire website burgundy.
+
+### Light Mode
+
+Use:
+
+* White: `#FFFFFF`
+* Off White: `#F4F4F6`
+* Black: `#151515`
+* Burgundy: `#93032E`
+* Light Burgundy: subtle translucent burgundy accents
+
+Maintain the same glass aesthetic in both themes.
+
+---
+
+# 3. Navigation Bar
+
+Create a floating glass navigation bar at the top.
+
+It should remain visible while scrolling.
+
+Navigation:
+
+**MIRAGE**
+
+* Home
+* Explore
+* Projects
+* Events
+* Team
+* Contact
+
+On the right:
+
+### Theme Toggle
+
+A minimal sun/moon icon that smoothly transitions between light and dark mode.
+
+### Admin Login
+
+A small lock icon.
+
+When clicked, open an elegant glass login modal containing:
+
+* Username
+* Password
+* Login button
+
+Do not expose admin functionality to normal visitors.
+
+After successful authentication, activate **Admin Mode**.
+
+---
+
+# 4. Hero / Landing Section
+
+The landing screen should be visually impressive.
+
+Center the MIRAGE logo/name:
+
+# MIRAGE
+
+Underneath:
+
+### Beyond Reality.
+
+Then:
+
+**“A student community exploring AR, VR, spatial computing and immersive technology.”**
+
+Add two buttons:
+
+**Explore MIRAGE**
+
+and
+
+**Our Projects**
+
+The hero background should contain a subtle animated immersive visual.
+
+Possible effects:
+
+* Floating glass fragments
+* Abstract 3D geometric object
+* Slowly rotating distorted sphere
+* Refraction effect
+* Particle field
+* Digital grid
+* Light passing through glass
+* Subtle fog
+
+The animation should be slow and elegant rather than distracting.
+
+As the user moves the mouse, the background should respond slightly using a subtle parallax effect.
+
+Add a small animated scroll indicator at the bottom:
+
+**SCROLL TO EXPLORE ↓**
+
+---
+
+# 5. About MIRAGE
+
+Create a glass section introducing the club.
+
+Heading:
+
+## What is MIRAGE?
+
+Text:
+
+“MIRAGE is a student-driven community exploring the boundaries between the physical and digital worlds.”
+
+Explain that the club brings together students interested in:
+
+* Augmented Reality
+* Virtual Reality
+* Mixed Reality
+* Spatial Computing
+* 3D Development
+* Game Development
+* Computer Vision
+* Immersive Design
+* AI + Extended Reality
+* Interactive Experiences
+
+Use animated cards for each area.
+
+When the user hovers over a card, it should slightly rise, glow and reveal additional information.
+
+---
+
+# 6. Explore / Domains
+
+Create an interactive section called:
+
+## Explore the Possibilities
+
+Create large glass tiles for:
+
+### AR
+
+Augmented Reality
+
+### VR
+
+Virtual Reality
+
+### MR
+
+Mixed Reality
+
+### Spatial Computing
+
+Computing in 3D environments
+
+### Game Development
+
+Interactive virtual experiences
+
+### Computer Vision
+
+Understanding the physical world through machines
+
+### Immersive Design
+
+Creating experiences beyond traditional screens
+
+Each card should have:
+
+* Minimal icon
+* Title
+* Short description
+* Animated hover effect
+
+Cards should have subtle depth and appear to float above the background.
+
+---
+
+# 7. Projects Section
+
+Create:
+
+## Built by MIRAGE
+
+Display projects as large interactive glass cards.
+
+Each project card should contain:
+
+* Project image / visual
+* Project name
+* Short description
+* Technologies used
+* Team members
+* Category
+* View Project button
+
+Example categories:
+
+**AR**
+**VR**
+**AI**
+**Game Development**
+**Computer Vision**
+**Spatial Computing**
+
+Hovering over a project should create a subtle image zoom and glass distortion effect.
+
+Clicking a project opens a detailed project page or modal.
+
+---
+
+# 8. Events Section
+
+Create:
+
+## Experience. Build. Collaborate.
+
+Display upcoming and previous MIRAGE activities.
+
+Examples:
+
+* Workshops
+* Hackathons
+* AR/VR demonstrations
+* Game jams
+* Tech talks
+* Project showcases
+* Competitions
+* Training sessions
+
+Each event card should contain:
+
+* Event image
+* Event name
+* Date
+* Location
+* Short description
+* Register / Learn More button
+
+Use timeline-style animation while scrolling.
+
+---
+
+# 9. Team Section
+
+Create:
+
+## The People Behind MIRAGE
+
+Display members using elegant glass profile cards.
+
+Each profile contains:
+
+* Profile picture
+* Name
+* Position
+* Area of interest
+
+Possible positions:
+
+* President
+* Vice President
+* Technical Lead
+* Design Lead
+* Events Lead
+* Research Lead
+* Content Lead
+* Members
+
+Hovering over a profile should reveal social links.
+
+Do NOT make the design look like a generic corporate employee directory.
+
+---
+
+# 10. Join MIRAGE Section
+
+Create a strong call-to-action:
+
+## Ready to Step Beyond Reality?
+
+Supporting text:
+
+“Build experiences. Explore new technologies. Create something people can experience.”
+
+Button:
+
+**JOIN MIRAGE**
+
+The button should have a premium animated hover effect.
+
+---
+
+# 11. Contact Section
+
+At the bottom create:
+
+## Connect With MIRAGE
+
+Include:
+
+* University information
+* Email
+* Instagram
+* YouTube
+* LinkedIn
+* Other relevant social links
+
+Use recognizable social icons.
+
+Each icon should be clickable.
+
+Hovering over an icon should create a subtle glass/glow effect.
+
+---
+
+# 12. Footer
+
+Minimal footer.
+
+Display:
+
+**MIRAGE**
+
+**Beyond Reality.**
+
+Then:
+
+© MIRAGE — [University Name]
+
+Include links:
+
+* Instagram
+* YouTube
+* LinkedIn
+* Contact
+
+Add a small animated line or light effect above the footer.
+
+---
+
+# 13. Admin System
+
+Create an admin-only interface accessible through the lock icon in the navigation bar.
+
+Admin authentication should require:
+
+* Username
+* Password
+
+After successful login, display an **Admin Mode indicator**.
+
+The admin can manage:
+
+### Projects
+
+Add / Edit / Delete projects.
+
+Project editor should contain:
+
+1. Project Name
+2. Description
+3. Project Image URL
+4. Project Link
+5. Category
+6. Technologies
+7. Team Members
+8. Date
+
+Each field should have a glass input box.
+
+Add:
+
+**Save Project**
+
+button with a save icon.
+
+When an image URL is entered, immediately display a preview.
+
+When a project link is entered, the **View Project** button should use that URL.
+
+---
+
+# 14. Admin Event Management
+
+Admin should also be able to:
+
+* Add event
+* Edit event
+* Delete event
+
+Event editor:
+
+1. Event Name
+2. Date
+3. Time
+4. Location
+5. Description
+6. Image URL
+7. Registration URL
+
+Include image preview.
+
+---
+
+# 15. Admin Team Management
+
+Admin can:
+
+* Add member
+* Edit member
+* Remove member
+
+Fields:
+
+1. Name
+2. Position
+3. Profile Image
+4. Bio
+5. Instagram
+6. LinkedIn
+7. Other links
+
+---
+
+# 16. Admin Logout
+
+When logged in, show a small stationary glass button at the bottom-right:
+
+**🔒 Admin Mode**
+
+When clicked:
+
+**Log Out**
+
+After clicking:
+
+* Show a subtle green confirmation message:
+  **“Logged out successfully.”**
+* Animate the message
+* Hide the admin controls
+* Return the website to visitor mode
+
+Do not show admin editing controls to normal visitors.
+
+---
+
+# 17. Animations
+
+Animations are extremely important.
+
+Use smooth animations throughout the website:
+
+* Fade-in
+* Slide-up
+* Scale
+* Blur transitions
+* Glass distortion
+* Parallax
+* Magnetic buttons
+* Hover elevation
+* Smooth scrolling
+* Page transitions
+* Floating particles
+* Cursor interaction
+* Scroll-triggered animations
+
+Animations should feel **premium and intentional**, not excessive.
+
+Maintain excellent performance.
+
+Do NOT make the website constantly shake, pulse, flash, or use aggressive animations.
+
+---
+
+# 18. Glass Design System
+
+Every major interactive element should use a consistent glass design language.
+
+Example:
+
+* Semi-transparent background
+* Backdrop blur
+* Thin translucent border
+* Soft shadow
+* Subtle highlight
+* Rounded corners
+
+Glass cards should feel like physical translucent objects floating in space.
+
+Different layers should have different opacity levels to create depth.
+
+---
+
+# 19. Responsive Design
+
+The website must work perfectly on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+On mobile:
+
+* Convert navigation into a hamburger menu
+* Maintain glass aesthetic
+* Stack cards vertically
+* Keep animations smooth
+* Make buttons easy to tap
+* Ensure text remains readable
+
+---
+
+# 20. UX Requirements
+
+The website should feel:
+
+**Mysterious**
+**Futuristic**
+**Creative**
+**Professional**
+**Immersive**
+**Academic**
+**Student-driven**
+
+It should NOT feel:
+
+* Like an online store
+* Like a generic college website
+* Like a gaming website
+* Overly neon
+* Overly corporate
+* Cluttered
+* Childish
+
+The visitor should immediately understand:
+
+**MIRAGE is a university community where students build and explore immersive technology.**
+
+---
+
+# 21. Important Branding Direction
+
+The word **MIRAGE** should be the visual centerpiece.
+
+Create a distinctive typographic treatment for the logo.
+
+The identity should work independently on:
+
+* Website
+* Posters
+* T-shirts
+* Certificates
+* Social media
+* Event banners
+* Presentation slides
+* Merchandise
+
+Use a clean modern sans-serif typeface with carefully controlled letter spacing.
+
+The MIRAGE logo should be simple enough to become recognizable without needing the full website.
+
+---
+
+# 22. Overall Experience
+
+The first impression should feel like:
+
+**“I just entered another layer of reality.”**
+
+The site should tell a visual story:
+
+**MIRAGE → Explore → Imagine → Build → Experience → Join**
+
+Make the transitions between sections feel like moving through different layers of a digital environment.
+
+Prioritize polished UI, strong typography, spacing, visual hierarchy, accessibility, performance, and responsive behavior.
+
+Do not simply create a collection of sections. Make the entire website feel like one cohesive immersive experience.
+
+# 23. Technical Implementation Requirements
+
+Build MIRAGE as a **fully functional full-stack web application**, not a static frontend prototype.
+
+The application must use a **local backend and locally hosted SQLite database** instead of Firebase or another cloud database.
+
+## Core Technology Stack
+
+### Frontend
+
+Use:
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* Framer Motion
+* Lucide React
+* React Router
+
+### Backend
+
+Use:
+
+* Node.js
+* Express.js
+* REST API architecture
+
+### Database
+
+Use:
+
+* SQLite
+* SQLite database file stored locally on the server machine
+
+### Authentication
+
+Use:
+
+* Server-side authentication
+* Secure password hashing using Argon2 or bcrypt
+* HTTP-only authentication cookies/session
+* Express middleware for protected routes
+
+Do NOT use Firebase, Firestore, Supabase, MongoDB Atlas, or another cloud database.
+
+---
+
+# 24. Application Architecture
+
+Use the following architecture:
+
+```text
+                         MIRAGE
+                           │
+                           ▼
+                 React + TypeScript
+                     Frontend UI
+                           │
+                           │ HTTP / REST API
+                           ▼
+                    Node.js + Express
+                      Backend Server
+                           │
+             ┌─────────────┴─────────────┐
+             ▼                           ▼
+        Authentication                SQLite
+          Middleware               Database
+             │                           │
+             ▼                           ▼
+        Admin Access              mirage.db
+```
+
+The React frontend must **never directly access the SQLite database**.
+
+All database operations must go through the Express backend.
+
+---
+
+# 25. Recommended Project Structure
+
+Use a clean separation between frontend and backend.
+
+```text
+mirage/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar/
+│   │   │   ├── Hero/
+│   │   │   ├── About/
+│   │   │   ├── Domains/
+│   │   │   ├── Projects/
+│   │   │   ├── Events/
+│   │   │   ├── Team/
+│   │   │   ├── Contact/
+│   │   │   └── Footer/
+│   │   │
+│   │   ├── components/admin/
+│   │   │   ├── AdminDashboard/
+│   │   │   ├── ProjectEditor/
+│   │   │   ├── EventEditor/
+│   │   │   ├── TeamEditor/
+│   │   │   └── AdminLogin/
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Home.tsx
+│   │   │   └── Admin.tsx
+│   │   │
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   │   └── api.ts
+│   │   ├── types/
+│   │   ├── assets/
+│   │   └── App.tsx
+│   │
+│   └── package.json
+│
+├── server/
+│   ├── database/
+│   │   ├── mirage.db
+│   │   └── init.js
+│   │
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── projects.js
+│   │   ├── events.js
+│   │   └── team.js
+│   │
+│   ├── middleware/
+│   │   └── auth.js
+│   │
+│   ├── uploads/
+│   │   ├── projects/
+│   │   ├── events/
+│   │   └── team/
+│   │
+│   ├── server.js
+│   └── package.json
+│
+├── .env
+├── .gitignore
+└── README.md
+```
+
+Keep frontend and backend code completely separated.
+
+---
+
+# 26. SQLite Database
+
+Create:
+
+```text
+server/database/mirage.db
+```
+
+This is the primary persistent database for MIRAGE.
+
+The database should automatically initialize when the backend starts.
+
+Do not require the administrator to manually create tables.
+
+---
+
+# 27. Database Tables
+
+Create the following tables.
+
+## Projects
+
+```text
+projects
+-----------------------------
+id
+name
+description
+image_url
+project_url
+category
+technologies
+team_members
+date
+created_at
+updated_at
+```
+
+`technologies` and `team_members` may be stored as JSON strings or normalized into separate tables if appropriate.
+
+---
+
+## Events
+
+```text
+events
+-----------------------------
+id
+name
+description
+date
+time
+location
+image_url
+registration_url
+created_at
+updated_at
+```
+
+---
+
+## Team
+
+```text
+team
+-----------------------------
+id
+name
+position
+bio
+image_url
+instagram
+linkedin
+created_at
+updated_at
+```
+
+---
+
+## Admin Users
+
+```text
+admins
+-----------------------------
+id
+username
+password_hash
+created_at
+last_login
+```
+
+NEVER store plaintext administrator passwords.
+
+---
+
+# 28. Database Initialization
+
+When the backend starts:
+
+```text
+Node.js starts
+      ↓
+Check whether mirage.db exists
+      ↓
+If not → create database
+      ↓
+Create required tables
+      ↓
+Create default administrator if configured
+      ↓
+Start Express server
+```
+
+The initialization must be idempotent.
+
+Running the server multiple times must not recreate or destroy existing data.
+
+Use:
+
+```text
+CREATE TABLE IF NOT EXISTS
+```
+
+or an equivalent migration system.
+
+---
+
+# 29. REST API
+
+The frontend communicates with the backend through REST APIs.
+
+## Projects
+
+```text
+GET     /api/projects
+GET     /api/projects/:id
+POST    /api/projects
+PUT     /api/projects/:id
+DELETE  /api/projects/:id
+```
+
+## Events
+
+```text
+GET     /api/events
+GET     /api/events/:id
+POST    /api/events
+PUT     /api/events/:id
+DELETE  /api/events/:id
+```
+
+## Team
+
+```text
+GET     /api/team
+GET     /api/team/:id
+POST    /api/team
+PUT     /api/team/:id
+DELETE  /api/team/:id
+```
+
+## Authentication
+
+```text
+POST    /api/auth/login
+POST    /api/auth/logout
+GET     /api/auth/session
+```
+
+---
+
+# 30. Authentication
+
+The admin login must be handled by the backend.
+
+The frontend sends:
+
+```text
+username
+password
+```
+
+to:
+
+```text
+POST /api/auth/login
+```
+
+The server:
+
+1. Finds the administrator.
+2. Compares the password with the stored password hash.
+3. Creates an authenticated session.
+4. Sends a secure HTTP-only cookie to the browser.
+
+The browser then automatically sends the authentication cookie with protected requests.
+
+The backend must verify authentication before allowing:
+
+```text
+POST
+PUT
+DELETE
+```
+
+operations.
+
+Frontend-only authentication is NOT acceptable.
+
+---
+
+# 31. Protected API Routes
+
+Public visitors can access:
+
+```text
+GET /api/projects
+GET /api/events
+GET /api/team
+```
+
+Only authenticated administrators can access:
+
+```text
+POST /api/projects
+PUT /api/projects/:id
+DELETE /api/projects/:id
+
+POST /api/events
+PUT /api/events/:id
+DELETE /api/events/:id
+
+POST /api/team
+PUT /api/team/:id
+DELETE /api/team/:id
+```
+
+The backend must reject unauthorized requests with an appropriate HTTP status.
+
+---
+
+# 32. Admin Dashboard
+
+Create a protected:
+
+```text
+/admin
+```
+
+route.
+
+Dashboard sections:
+
+```text
+Dashboard
+Projects
+Events
+Team
+Database
+Settings
+Logout
+```
+
+Display statistics such as:
+
+```text
+Projects:       12
+Events:          8
+Team Members:   24
+```
+
+The values must come from the actual SQLite database.
+
+Do not hard-code statistics.
+
+---
+
+# 33. Project CRUD
+
+The admin must be able to:
+
+### Create
+
+Add a project.
+
+### Read
+
+View all existing projects.
+
+### Update
+
+Edit an existing project.
+
+### Delete
+
+Delete a project after confirmation.
+
+Project editor:
+
+```text
+Project Name
+Description
+Image URL
+Project URL
+Category
+Technologies
+Team Members
+Date
+```
+
+When an image URL is entered, display a live preview.
+
+When a project URL is entered, the public **View Project** button must use that URL.
+
+---
+
+# 34. Event CRUD
+
+Admin can:
+
+* Add event
+* Edit event
+* Delete event
+
+Event editor:
+
+```text
+Event Name
+Description
+Date
+Time
+Location
+Image URL
+Registration URL
+```
+
+All information must be stored in SQLite.
+
+---
+
+# 35. Team CRUD
+
+Admin can:
+
+* Add member
+* Edit member
+* Delete member
+
+Fields:
+
+```text
+Name
+Position
+Bio
+Profile Image
+Instagram
+LinkedIn
+```
+
+Changes must immediately become available to the public website after successful database operations.
+
+---
+
+# 36. Local Image Storage
+
+Support image URLs as the primary option.
+
+Additionally, support local image uploads.
+
+Store uploaded files in:
+
+```text
+server/uploads/
+```
+
+Organize them as:
+
+```text
+uploads/
+├── projects/
+├── events/
+└── team/
+```
+
+Store only the file path/URL in SQLite.
+
+Do not store large binary image files directly inside SQLite unless there is a specific reason to do so.
+
+---
+
+# 37. Image Upload API
+
+If local uploads are implemented:
+
+```text
+POST /api/upload
+```
+
+The backend should:
+
+1. Validate the file.
+2. Check the file type.
+3. Check the file size.
+4. Generate a safe filename.
+5. Store it in the appropriate uploads directory.
+6. Return the image URL/path.
+7. Store that path in SQLite when the corresponding record is saved.
+
+Support common image formats:
+
+```text
+JPEG
+PNG
+WebP
+SVG
+```
+
+---
+
+# 38. Automatic Public Updates
+
+The public website must retrieve its content from the backend.
+
+Example:
+
+```text
+Admin creates project
+        ↓
+POST /api/projects
+        ↓
+Express
+        ↓
+SQLite
+        ↓
+Project saved
+        ↓
+GET /api/projects
+        ↓
+Public MIRAGE website
+        ↓
+Project appears
+```
+
+Do not require source-code changes when adding projects, events, or team members.
+
+---
+
+# 39. Theme System
+
+Implement:
+
+```text
+Dark Mode
+Light Mode
+```
+
+Store the user's preference using:
+
+```text
+localStorage
+```
+
+If no preference exists, respect the user's system theme.
+
+Theme transitions should be animated.
+
+---
+
+# 40. Frontend API Service
+
+Create a centralized API service.
+
+For example:
+
+```text
+services/
+└── api.ts
+```
+
+Do not scatter raw `fetch()` requests throughout the application.
+
+Provide reusable functions such as:
+
+```text
+getProjects()
+createProject()
+updateProject()
+deleteProject()
+
+getEvents()
+createEvent()
+updateEvent()
+deleteEvent()
+
+getTeam()
+createTeamMember()
+updateTeamMember()
+deleteTeamMember()
+
+login()
+logout()
+getSession()
+```
+
+---
+
+# 41. Error and Loading States
+
+Every API operation must have proper states.
+
+### Loading
+
+Display elegant glass skeleton loaders.
+
+### Success
+
+Example:
+
+> Project created successfully ✓
+
+### Error
+
+Example:
+
+> Unable to save project. Please try again.
+
+### Empty
+
+Example:
+
+> No projects have been added yet.
+
+Do not leave blank sections when the database contains no records.
+
+---
+
+# 42. Database Backup
+
+Add an administrator-only database management section.
+
+Provide:
+
+### Backup Database
+
+Create a backup copy of:
+
+```text
+mirage.db
+```
+
+The backup should be downloadable by the administrator.
+
+Example:
+
+```text
+mirage-backup-2026-09-25.db
+```
+
+Also provide:
+
+### Database Information
+
+Display:
+
+```text
+Database: SQLite
+Location: Local Server
+Projects: X
+Events: X
+Team Members: X
+Last Backup: DATE
+```
+
+Do not expose the actual filesystem path to normal visitors.
+
+---
+
+# 43. Database Restore
+
+If implemented, provide an administrator-only restore mechanism.
+
+Before restoring:
+
+1. Automatically create a backup.
+2. Ask for confirmation.
+3. Replace the active database only after validation.
+
+Never allow an unauthenticated user to upload or replace the database.
+
+---
+
+# 44. Security Requirements
+
+Never expose:
+
+* Password hashes
+* Database files
+* Environment variables
+* Server secrets
+* Session secrets
+
+through the public frontend.
+
+Add:
+
+* Password hashing
+* HTTP-only cookies
+* Secure session handling
+* Input validation
+* Request validation
+* File validation
+* Protected API routes
+* SQL parameterization/prepared statements
+* CORS configuration
+* Rate limiting on login
+* Proper error handling
+
+Never construct SQL queries by directly concatenating user input.
+
+---
+
+# 45. Environment Configuration
+
+Use a `.env` file for server configuration.
+
+Example:
+
+```text
+PORT=5000
+SESSION_SECRET=change_this_secret
+ADMIN_USERNAME=admin
+```
+
+Never commit `.env` to Git.
+
+Add:
+
+```text
+.env
+```
+
+to `.gitignore`.
+
+If an initial admin account is created automatically, the initial password must be securely configured and changed after the first login.
+
+---
+
+# 46. Development Environment
+
+The complete MIRAGE application should run locally using:
+
+```text
+npm install
+npm run dev
+```
+
+Ideally, the developer should be able to start:
+
+```text
+Frontend → http://localhost:5173
+Backend  → http://localhost:5000
+Database → server/database/mirage.db
+```
+
+The frontend communicates with:
+
+```text
+http://localhost:5000/api
+```
+
+during development.
+
+Configure a Vite proxy so API calls can use:
+
+```text
+/api/...
+```
+
+without hard-coding the backend address throughout the frontend.
+
+---
+
+# 47. Production / University Deployment
+
+The architecture must also support deployment to a university-owned machine.
+
+For example:
+
+```text
+University Server/Lab PC
+        │
+        ├── MIRAGE Frontend
+        ├── Node.js Backend
+        ├── SQLite Database
+        └── Uploaded Images
+```
+
+The backend should listen on the appropriate network interface when the university deploys it on an internal network.
+
+For public internet deployment, use a proper server/reverse proxy and HTTPS.
+
+Do not expose the SQLite database file directly over the internet.
+
+---
+
+# 48. Backup and Data Portability
+
+The entire MIRAGE data should be portable.
+
+The important persistent components are:
+
+```text
+mirage.db
+uploads/
+```
+
+A complete backup should therefore contain:
+
+```text
+MIRAGE BACKUP
+├── mirage.db
+└── uploads/
+```
+
+This allows the university to migrate MIRAGE to another computer in the future.
+
+---
+
+# 49. Performance
+
+Optimize for a university lab computer and ordinary student devices.
+
+Implement:
+
+* Lazy-loaded images
+* Responsive image sizing
+* API caching where appropriate
+* Efficient SQLite queries
+* Pagination if the number of projects becomes large
+* Debounced search
+* Optimized animations
+* Minimal unnecessary API requests
+* Code splitting
+
+Do not use expensive animations continuously.
+
+---
+
+# 50. Search and Filtering
+
+Add project filtering.
+
+Users should be able to filter projects by:
+
+```text
+All
+AR
+VR
+MR
+AI
+Game Development
+Computer Vision
+Spatial Computing
+```
+
+Add a search field that searches:
+
+* Project name
+* Description
+* Technologies
+* Category
+
+The search should work with data retrieved from the local backend.
+
+---
+
+# 51. Admin Activity
+
+Optionally maintain an `admin_activity` table:
+
+```text
+admin_activity
+-----------------------------
+id
+admin_id
+action
+entity_type
+entity_id
+timestamp
+```
+
+Record actions such as:
+
+```text
+Created Project
+Edited Project
+Deleted Project
+Created Event
+Edited Event
+Deleted Event
+Updated Team Member
+```
+
+This provides a basic audit trail for university administration.
+
+---
+
+# 52. Development Priority
+
+Build the system in this order.
+
+### Phase 1 — Frontend Foundation
+
+1. React + TypeScript
+2. Tailwind CSS
+3. Glass design system
+4. Theme system
+5. Navigation
+6. Responsive layout
+
+### Phase 2 — Public Website
+
+7. Hero
+8. About
+9. Domains
+10. Projects
+11. Events
+12. Team
+13. Join
+14. Contact
+15. Footer
+
+### Phase 3 — Backend
+
+16. Node.js
+17. Express
+18. SQLite
+19. Database initialization
+20. REST API
+21. Error handling
+
+### Phase 4 — Authentication
+
+22. Admin database table
+23. Password hashing
+24. Login API
+25. Session management
+26. Protected routes
+27. Logout
+
+### Phase 5 — Admin Dashboard
+
+28. Dashboard
+29. Project CRUD
+30. Event CRUD
+31. Team CRUD
+32. Image uploads
+33. Database statistics
+34. Backup
+
+### Phase 6 — Polish
+
+35. Animations
+36. Interactive background
+37. Responsive optimization
+38. Accessibility
+39. Loading states
+40. Error states
+41. Performance optimization
+
+### Phase 7 — Testing
+
+Test:
+
+* Admin login
+* Wrong password
+* Logout
+* Add project
+* Edit project
+* Delete project
+* Add event
+* Edit event
+* Delete event
+* Add team member
+* Edit team member
+* Delete team member
+* Image upload
+* Image URL
+* Project links
+* Database persistence
+* Database backup
+* Mobile layout
+* Desktop layout
+
+### Phase 8 — Deployment
+
+Deploy the complete application to the designated university/lab machine.
+
+---
+
+# 53. Critical Implementation Rule
+
+Do NOT create simulated or fake functionality.
+
+If a button says:
+
+**Add Project**
+
+it must actually write to SQLite.
+
+If it says:
+
+**Edit**
+
+it must actually update SQLite.
+
+If it says:
+
+**Delete**
+
+it must actually delete the selected record.
+
+If it says:
+
+**Login**
+
+it must actually authenticate against the backend.
+
+If it says:
+
+**Backup Database**
+
+it must actually create a backup of the database.
+
+If it says:
+
+**View Project**
+
+it must actually open the URL stored in the database.
+
+The finished product must be a **real full-stack MIRAGE platform with a locally hosted database**, not a visual prototype with fake administrative functionality.

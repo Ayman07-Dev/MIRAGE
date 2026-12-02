@@ -1,0 +1,15 @@
+{
+  "name": "mirage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MIRAGE - XR build & test lab landing page.",
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js",
+    "dev": "npm run dev --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "start": "npm run start --prefix server"
+  },
+  "dependencies": {
+    "firebase": "^13.0.0"
+  }
+}
