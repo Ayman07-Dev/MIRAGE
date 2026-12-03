@@ -17,9 +17,9 @@
   function logout() {
     const btn = $('#logoutBtn');
     if (btn) { btn.disabled = true; btn.textContent = 'LOGGING OUT…'; }
-    fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
-      .then(() => location.assign('/login'))
-      .catch(() => location.assign('/login'));
+    mirageApi.fetch('/api/auth/logout', { method: 'POST' })
+      .then(() => { mirageApi.setToken(''); location.assign('/login'); })
+      .catch(() => { mirageApi.setToken(''); location.assign('/login'); });
   }
 
   function showGate(user) {
@@ -58,10 +58,8 @@
       const btn = $('#gateSave');
       btn.disabled = true;
       btn.textContent = 'SAVING…';
-      fetch('/api/auth/change-password', {
+      mirageApi.fetch('/api/auth/change-password', {
         method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ currentPassword: current, newPassword: next }),
       })
         .then(async (r) => {
@@ -88,7 +86,7 @@
   }
 
   function loadFaculty() {
-    fetch('/api/admin/faculty', { credentials: 'same-origin' })
+    mirageApi.fetch('/api/admin/faculty')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d) return;
@@ -131,10 +129,8 @@
       const btn = $('#facSend');
       btn.disabled = true;
       btn.textContent = 'SENDING…';
-      fetch('/api/admin/faculty', {
+      mirageApi.fetch('/api/admin/faculty', {
         method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email }),
       })
         .then(async (r) => {
@@ -158,10 +154,11 @@
     });
   }
 
-  fetch('/api/auth/me', { credentials: 'same-origin' })
+  mirageApi.fetch('/api/auth/me')
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       if (!d || !d.authenticated || !d.user) {
+        mirageApi.setToken('');
         location.replace('/login');
         return;
       }

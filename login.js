@@ -32,7 +32,7 @@
   );
 
   // Already signed in? Skip the form.
-  fetch('/api/auth/me', { credentials: 'same-origin' })
+  mirageApi.fetch('/api/auth/me')
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       if (d && d.authenticated) location.replace('/portal');
@@ -57,15 +57,14 @@
     if (bad) return;
     btn.disabled = true;
     btn.textContent = 'CHECKING…';
-    fetch('/api/auth/user-login', {
+    mirageApi.fetch('/api/auth/user-login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'same-origin',
       body: JSON.stringify({ username, password, role }),
     })
       .then(async (r) => {
         const data = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(data.error || 'Login failed.');
+        if (data.token) mirageApi.setToken(data.token);
         location.assign('/portal');
       })
       .catch((ex) => {
@@ -100,15 +99,14 @@
       googleFail('Google sign-in returned no credential. Please try again.');
       return;
     }
-    fetch('/api/auth/google', {
+    mirageApi.fetch('/api/auth/google', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'same-origin',
       body: JSON.stringify({ idToken }),
     })
       .then(async (r) => {
         const data = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(data.error || 'Google sign-in failed.');
+        if (data.token) mirageApi.setToken(data.token);
         location.assign('/portal');
       })
       .catch((ex) => googleFail(ex.message || 'Google sign-in failed.'));

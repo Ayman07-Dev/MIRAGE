@@ -9,19 +9,14 @@
       "**/outbox/**",
       "**/uploads/**",
       "server/**",
-      "scripts/**"
+      "scripts/**",
+      "docs/**",
+      "PROMPT.txt",
+      "package.json",
+      "package-lock.json"
     ],
-    "cleanUrls": false,
-    "trailingSlash": false,
-    "rewrites": [
-      {
-        "source": "**",
-        "function": {
-          "functionId": "api",
-          "region": "asia-south1"
-        }
-      }
-    ]
+    "cleanUrls": true,
+    "trailingSlash": false
   },
   "functions": {
     "source": "server",

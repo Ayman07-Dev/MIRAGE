@@ -37,7 +37,16 @@ export async function destroySession(req) {
   }
 }
 
+/* Cross-origin callers (Firebase Hosting → Render API) send the session as
+   `Authorization: Bearer <token>` — third-party cookies are blocked in some
+   browsers, so the header is the reliable path. The cookie still works for
+   same-origin traffic (local dev, or the API's own pages). */
 export function readToken(req) {
+  const auth = req.headers.authorization;
+  if (typeof auth === 'string' && auth.startsWith('Bearer ')) {
+    const t = auth.slice(7).trim();
+    if (t) return t;
+  }
   if (req.cookies && SESSION_COOKIE in req.cookies) return req.cookies[SESSION_COOKIE] || null;
   const header = req.headers.cookie;
   if (!header) return null;
@@ -49,15 +58,20 @@ export function readToken(req) {
   }
 }
 
+/* In production the site (Firebase Hosting) and the API (Render) are on
+   different origins, so the cookie must be SameSite=None; Secure to be sent
+   cross-site. Local dev stays Lax/non-secure. */
+const CROSS_SITE = process.env.NODE_ENV === 'production';
+
 export function setSessionCookie(res, token) {
   res.setHeader(
     'Set-Cookie',
     cookie.serialize(SESSION_COOKIE, token, {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: CROSS_SITE ? 'none' : 'lax',
       path: '/',
       maxAge: Math.floor(SESSION_TTL_MS / 1000),
-      secure: false,
+      secure: CROSS_SITE,
     })
   );
 }
@@ -67,10 +81,10 @@ export function clearSessionCookie(res) {
     'Set-Cookie',
     cookie.serialize(SESSION_COOKIE, '', {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: CROSS_SITE ? 'none' : 'lax',
       path: '/',
       maxAge: 0,
-      secure: false,
+      secure: CROSS_SITE,
     })
   );
 }

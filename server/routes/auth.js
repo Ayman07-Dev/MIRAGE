@@ -48,7 +48,7 @@ router.post(
     await setLastLogin(admin.id);
     await logActivity(admin.id, 'Logged in', 'auth');
 
-    res.json({ ok: true, admin: { id: admin.id, username: admin.username } });
+    res.json({ ok: true, token, admin: { id: admin.id, username: admin.username } });
   })
 );
 
@@ -81,7 +81,7 @@ router.post(
       const token = await createSession(admin.id);
       setSessionCookie(res, token);
       await setLastLogin(admin.id);
-      return res.json({ ok: true, user: { id: admin.id, username: admin.username, name: 'Lab Admin', role: 'admin' } });
+      return res.json({ ok: true, token, user: { id: admin.id, username: admin.username, name: 'Lab Admin', role: 'admin' } });
     }
 
     const user = await verifyUser(username, password, role);
@@ -91,7 +91,7 @@ router.post(
     const token = await createUserSession(user.id, user.role);
     setSessionCookie(res, token);
     await setUserLastLogin(user.id);
-    res.json({ ok: true, user });
+    res.json({ ok: true, token, user });
   })
 );
 
@@ -187,6 +187,7 @@ router.post(
     await logActivity(user.id, created ? 'Signed in with Google (new account)' : 'Signed in with Google', 'auth');
     res.json({
       ok: true,
+      token,
       user: {
         id: user.id,
         username: user.username,

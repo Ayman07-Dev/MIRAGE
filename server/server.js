@@ -98,8 +98,9 @@ app.get('/main.js', (_req, res) => res.sendFile(path.join(ROOT, 'main.js')));
 /* ---------- member login + portal (static) ---------- */
 app.get('/config.js', (_req, res) => {
   res.type('application/javascript')
-    .send(`window.MIRAGE=${JSON.stringify({ googleClientId: process.env.GOOGLE_CLIENT_ID || '' })};`);
+    .send(`window.MIRAGE=${JSON.stringify({ apiBase: '', googleClientId: process.env.GOOGLE_CLIENT_ID || '' })};`);
 });
+app.get('/api.js', (_req, res) => res.sendFile(path.join(ROOT, 'api.js')));
 app.get('/login', (_req, res) => res.sendFile(path.join(ROOT, 'login.html')));
 app.get('/verify-email', (_req, res) => res.sendFile(path.join(ROOT, 'verify-email.html')));
 app.get('/portal', (_req, res) => res.sendFile(path.join(ROOT, 'portal.html')));
