@@ -6,6 +6,7 @@
 // Project: FIREBASE_PROJECT_ID (default: mirage-xr)
 import path from 'node:path';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import admin from 'firebase-admin';
 import bcrypt from 'bcryptjs';
@@ -71,16 +72,24 @@ async function seedUsers() {
     created_at: now(),
     last_login: null,
   });
+  /* Never fall back to a hardcoded password — this file is public.
+     A missing env var gets a random password, printed once for this install. */
+  const seedPass = (env, label) => {
+    if (env) return env;
+    const p = crypto.randomBytes(12).toString('base64url');
+    console.warn(`[db] ${label} not set — seeded a random password (copy it now): ${p}`);
+    return p;
+  };
   const rows = [
     mk(
       (process.env.ADMIN_USERNAME || 'admin').trim(),
       'Lab Admin',
-      process.env.ADMIN_PASSWORD || 'ChangeMe_Mirage_2026',
+      seedPass(process.env.ADMIN_PASSWORD, 'ADMIN_PASSWORD'),
       'admin',
       (process.env.ADMIN_EMAIL || 'admin@mirage.club').toLowerCase()
     ),
-    mk('student', 'Demo Student', process.env.STUDENT_PASSWORD || 'mirage-student', 'student', 'student@mirage.club'),
-    mk('faculty', 'Demo Faculty', process.env.FACULTY_PASSWORD || 'mirage-faculty', 'faculty', 'faculty@mirage.club'),
+    mk('student', 'Demo Student', seedPass(process.env.STUDENT_PASSWORD, 'STUDENT_PASSWORD'), 'student', 'student@mirage.club'),
+    mk('faculty', 'Demo Faculty', seedPass(process.env.FACULTY_PASSWORD, 'FACULTY_PASSWORD'), 'faculty', 'faculty@mirage.club'),
   ];
   const batch = fdb.batch();
   for (const row of rows) batch.set(col.doc(), row);

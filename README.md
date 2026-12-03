@@ -131,14 +131,14 @@ node server.js            # → http://localhost:5000
 
 ## ✦ Access
 
-| Role | Login |
+| Role | How they get in |
 |---|---|
-| Admin | `admin` / `ChangeMe_Mirage_2026` |
-| Student | `student` / `mirage-student` |
-| Faculty | invited by admin via the portal (temp password emailed) |
-| Google | allowlisted campus accounts only |
+| Admin | username `admin` + the `ADMIN_PASSWORD` env var |
+| Student | username `student` + the `STUDENT_PASSWORD` env var |
+| Faculty | invited by the admin through the portal (temp password emailed, then verified) |
+| Google | allowlisted campus accounts only (`GOOGLE_ALLOWED_EMAILS`) |
 
-> Demo credentials are for local dev — rotate them before any public deployment.
+> No credentials are stored in this repository. Passwords live in environment variables and are persisted only as bcrypt hashes in Firestore — rotate them via the portal's change-password flow or the `/api/auth/change-password` endpoint.
 
 ## ✦ Roadmap
 
