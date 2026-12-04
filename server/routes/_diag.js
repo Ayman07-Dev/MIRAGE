@@ -26,9 +26,8 @@ function resolve4(host) {
 
 router.get('/', async (_req, res) => {
   const targets = [
-    ['api.resend.com', 443],
-    ['api.sendgrid.com', 443],
-    ['api.brevo.com', 443],
+    ['script.google.com', 443],
+    ['script.googleusercontent.com', 443],
     ['api.emailjs.com', 443],
     ['smtp.gmail.com', 587],
     ['example.com', 80],
