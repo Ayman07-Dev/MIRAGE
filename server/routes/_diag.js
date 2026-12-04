@@ -26,14 +26,11 @@ function resolve4(host) {
 
 router.get('/', async (_req, res) => {
   const targets = [
-    ['smtp.gmail.com', 465],
-    ['smtp.gmail.com', 587],
-    ['smtp.sendgrid.net', 587],
-    ['smtp.office365.com', 587],
-    ['smtp.mailgun.org', 587],
-    ['www.googleapis.com', 443],
-    ['gmail.googleapis.com', 443],
+    ['api.resend.com', 443],
+    ['api.sendgrid.com', 443],
     ['api.brevo.com', 443],
+    ['api.emailjs.com', 443],
+    ['smtp.gmail.com', 587],
     ['example.com', 80],
   ];
   const results = [];
