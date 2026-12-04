@@ -79,6 +79,9 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'MIRAGE API', time: new Date().toISOString() });
 });
 
+// TEMP: outbound connectivity probe (removed after diagnosis)
+app.use('/api/_diag', (await import('./routes/_diag.js')).default);
+
 app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/events', eventRoutes);
