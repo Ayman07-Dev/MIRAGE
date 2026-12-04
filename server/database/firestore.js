@@ -88,8 +88,7 @@ async function seedUsers() {
       'admin',
       (process.env.ADMIN_EMAIL || 'admin@mirage.club').toLowerCase()
     ),
-    mk('student', 'Demo Student', seedPass(process.env.STUDENT_PASSWORD, 'STUDENT_PASSWORD'), 'student', 'student@mirage.club'),
-    mk('faculty', 'Demo Faculty', seedPass(process.env.FACULTY_PASSWORD, 'FACULTY_PASSWORD'), 'faculty', 'faculty@mirage.club'),
+    
   ];
   const batch = fdb.batch();
   for (const row of rows) batch.set(col.doc(), row);

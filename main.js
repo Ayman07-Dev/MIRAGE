@@ -20,7 +20,7 @@ const GLYPHS  = '█▓▒░<>/#01';
   const line = $('#splashLine'), bar = $('#splashBar'), pct = $('#splashPct');
   const booted = () => { root.classList.add('is-booted'); scrambleWordmark(); };
   const BOOT_MS = 1750;
-  const LINES = ['BOOTING MIRAGE OS…','LOADING SPRITES…','CHECKING CHECKPOINTS…','OPENING B-214'];
+  const LINES = ['BOOTING MIRAGE OS…','LOADING SPRITES…','CHECKING CHECKPOINTS…','OPENING XR-128'];
   let seen = false, force = false;
   try {
     seen = localStorage.getItem('mirage-seen') === '1';

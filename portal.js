@@ -256,7 +256,7 @@
       $('#whoRoleRow').textContent = role;
       $('#avatar').textContent = String(name).trim().charAt(0).toUpperCase() || '?';
       $('#roleBlurb').textContent = BLURBS[role] || BLURBS.student;
-      $('#portalFoot').textContent = 'SIGNED IN AS ' + String(u.username).toUpperCase() + ' · B-214';
+      $('#portalFoot').textContent = 'SIGNED IN AS ' + String(u.username).toUpperCase() + ' · XR-128';
 
       initGate(u);
       if (role === 'admin') initAdminPanel();

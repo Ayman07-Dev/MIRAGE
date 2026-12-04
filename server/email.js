@@ -12,24 +12,65 @@ function smtpConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
-async function sendMail({ to, subject, html, text }) {
-  if (smtpConfigured()) {
-    const nodemailer = (await import('nodemailer')).default;
-    const port = Number(process.env.SMTP_PORT || 587);
-    const tx = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port,
-      secure: port === 465,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    });
-    await tx.sendMail({
-      from: process.env.MAIL_FROM || process.env.SMTP_USER,
+function relayConfigured() {
+  return Boolean(process.env.MAIL_RELAY_URL && process.env.MAIL_RELAY_SECRET);
+}
+
+/* HTTPS relay (Google Apps Script) — Render's firewall blocks every outbound
+   SMTP port (25/465/587), so mail is handed to a private Apps Script web app
+   that sends it as the account owner over HTTPS. */
+async function sendViaRelay({ to, subject, html, text }) {
+  const res = await fetch(process.env.MAIL_RELAY_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      secret: process.env.MAIL_RELAY_SECRET,
       to,
       subject,
       html,
       text,
-    });
-    return { mode: 'smtp' };
+    }),
+    signal: AbortSignal.timeout(30000),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || `relay HTTP ${res.status}`);
+  }
+  return { mode: 'relay' };
+}
+
+async function sendMail({ to, subject, html, text }) {
+  if (relayConfigured()) {
+    try {
+      return await sendViaRelay({ to, subject, html, text });
+    } catch (err) {
+      console.error(`[email] relay failed (${err.message}) — falling back`);
+    }
+  }
+
+  if (smtpConfigured()) {
+    try {
+      const nodemailer = (await import('nodemailer')).default;
+      const port = Number(process.env.SMTP_PORT || 587);
+      const tx = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port,
+        secure: port === 465,
+        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        connectionTimeout: 15000,
+        greetingTimeout: 10000,
+      });
+      await tx.sendMail({
+        from: process.env.MAIL_FROM || process.env.SMTP_USER,
+        to,
+        subject,
+        html,
+        text,
+      });
+      return { mode: 'smtp' };
+    } catch (err) {
+      console.error(`[email] SMTP failed (${err.message}) — falling back to outbox`);
+    }
   }
 
   await fs.mkdir(OUTBOX, { recursive: true });
