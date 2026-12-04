@@ -116,7 +116,7 @@ export const SEED_EVENTS = [
     description: 'Two days, one theme, dozens of prototypes. Artists, coders and designers built XR test builds from scratch.',
     date: '2026-03-28',
     time: '10:00',
-    location: 'XR Lab, Room B-214',
+    location: 'XR Lab, Room XR-128',
     image_url: '/uploads/events/game-jam.svg',
     registration_url: '',
     status: 'past',
