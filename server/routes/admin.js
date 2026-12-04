@@ -163,23 +163,28 @@ router.post(
     });
 
     const appUrl = (process.env.APP_URL || 'http://localhost:5000').replace(/\/+$/, '');
+    const verifyUrl = `${appUrl}/verify-email?token=${inviteToken}`;
     const result = await sendInviteEmail({
       to: email,
       name,
       tempPassword,
-      verifyUrl: `${appUrl}/verify-email?token=${inviteToken}`,
+      verifyUrl,
       appUrl,
     });
 
     await logActivity(req.admin.id, `Invited faculty member ${email}`, 'user', user.id);
 
+    const outbox = result.mode === 'outbox';
     res.status(201).json({
       ok: true,
-      message: `${name} invited. An email with a temporary password and verification link was sent to ${email}.`,
-      ...(result.mode === 'outbox'
+      message: outbox
+        ? `${name} invited — but SMTP is not configured, so NO email was actually sent. Share the temporary password and verification link below with them directly.`
+        : `${name} invited. An email with a temporary password and verification link was sent to ${email}.`,
+      ...(outbox
         ? {
             devPassword: tempPassword,
-            devNote: 'SMTP is not configured — the email was saved to server/outbox. Set SMTP_* in .env to send real mail.',
+            verifyUrl,
+            devNote: 'SMTP is not configured — set SMTP_HOST / SMTP_USER / SMTP_PASS to send real mail.',
           }
         : {}),
     });

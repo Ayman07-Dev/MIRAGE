@@ -6,6 +6,84 @@
   const esc = (s) =>
     String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  /* Invite receipt shown after adding faculty when SMTP is off: the temp
+     password and verification link must be handed over directly. */
+  function inviteCard(d) {
+    const box = document.createElement('span');
+    box.style.cssText =
+      'display:block;border:1px solid rgba(200,255,46,.45);background:rgba(200,255,46,.06);padding:.8rem;margin-top:.5rem;border-radius:8px';
+    const line = (html, style) => {
+      const s = document.createElement('span');
+      s.style.cssText = 'display:block;' + (style || '');
+      s.innerHTML = html;
+      box.appendChild(s);
+      return s;
+    };
+    line('// NO EMAIL SENT — SMTP NOT CONFIGURED', 'font-size:.68rem;letter-spacing:.14em;color:#c8ff2e');
+    line(esc(d.message), 'margin-top:.5rem;font-size:.78rem;line-height:1.6');
+    line('TEMPORARY PASSWORD', 'margin-top:.8rem;font-size:.66rem;letter-spacing:.14em;opacity:.7');
+
+    const pwRow = document.createElement('span');
+    pwRow.style.cssText = 'display:flex;gap:.6rem;align-items:center;margin-top:.3rem;flex-wrap:wrap';
+    const pw = document.createElement('code');
+    pw.textContent = d.devPassword;
+    pw.style.cssText = 'font-size:1.05rem;letter-spacing:.08em;color:#c8ff2e;font-weight:700';
+    const cpw = document.createElement('button');
+    cpw.type = 'button';
+    cpw.className = 'btn btn--ghost';
+    cpw.style.cssText = 'padding:.3rem .7rem;font-size:.7rem';
+    cpw.textContent = 'Copy';
+    cpw.addEventListener('click', () => {
+      copyText(d.devPassword).then(() => {
+        cpw.textContent = 'COPIED ✓';
+        setTimeout(() => { cpw.textContent = 'Copy'; }, 1500);
+      });
+    });
+    pwRow.appendChild(pw);
+    pwRow.appendChild(cpw);
+    box.appendChild(pwRow);
+
+    line('VERIFICATION LINK', 'margin-top:.8rem;font-size:.66rem;letter-spacing:.14em;opacity:.7');
+    const vRow = document.createElement('span');
+    vRow.style.cssText = 'display:flex;gap:.6rem;align-items:center;margin-top:.3rem;flex-wrap:wrap';
+    const v = document.createElement('code');
+    v.textContent = d.verifyUrl;
+    v.style.cssText = 'font-size:.68rem;word-break:break-all;color:#35e7ff';
+    const cv = document.createElement('button');
+    cv.type = 'button';
+    cv.className = 'btn btn--ghost';
+    cv.style.cssText = 'padding:.3rem .7rem;font-size:.7rem';
+    cv.textContent = 'Copy link';
+    cv.addEventListener('click', () => {
+      copyText(d.verifyUrl).then(() => {
+        cv.textContent = 'COPIED ✓';
+        setTimeout(() => { cv.textContent = 'Copy link'; }, 1500);
+      });
+    });
+    vRow.appendChild(v);
+    vRow.appendChild(cv);
+    box.appendChild(vRow);
+
+    line(
+      'Send them both (or use “Verify with temp password” at /verify-email). They sign in at /login, verify, then set their own password.',
+      'margin-top:.8rem;font-size:.7rem;line-height:1.6;opacity:.8'
+    );
+    return box;
+  }
+
   const BLURBS = {
     admin: 'Full clearance. Approve access requests, manage the inventory and keep the booking board honest.',
     student: 'Book headsets, join build nights and sign out test gear. Break things, report back.',
@@ -37,9 +115,9 @@
       $('#gateCurrent').focus();
     } else {
       $('#gateKick').textContent = 'EMAIL VERIFICATION REQUIRED';
-      $('#gateTitle').textContent = 'Check your inbox first';
+      $('#gateTitle').textContent = 'Verify your email';
       $('#gateMsg').textContent =
-        'We sent you a verification link and a temporary password. Open the link in that email, come back here, and you can then set your own password.';
+        'Open the verification link the admin shared with you — or choose “Verify with temp password” and enter the temporary password you were given.';
       form.hidden = true;
       verifyRow.hidden = false;
     }
@@ -136,9 +214,12 @@
         .then(async (r) => {
           const d = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error(d.error || 'Invite failed.');
-          let text = d.message || 'Invite sent.';
-          if (d.devPassword) text += ' TEMP PASSWORD (dev): ' + d.devPassword;
-          ok.textContent = text;
+          ok.textContent = '';
+          if (d.devPassword && d.verifyUrl) {
+            ok.appendChild(inviteCard(d));
+          } else {
+            ok.textContent = d.message || 'Invite sent.';
+          }
           ok.hidden = false;
           $('#facForm').reset();
           loadFaculty();

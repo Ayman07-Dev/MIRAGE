@@ -40,12 +40,26 @@
       <a class="btn" id="vGo" href="/login" hidden>Go to login</a>
       <a class="btn btn--ghost" href="/">Back to site</a>
     </div>
+    <form id="vForm" novalidate hidden>
+      <div class="field">
+        <label for="vEmail">Email address</label>
+        <input id="vEmail" type="email" placeholder="jane@college.edu" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="vPass">Temporary password</label>
+        <input id="vPass" type="text" placeholder="MRG-XXXX-XXXX" autocomplete="one-time-code" required>
+      </div>
+      <p class="err" id="vErr"></p>
+      <div class="btnrow">
+        <button class="btn" type="submit" id="vSubmit">Verify with temp password</button>
+      </div>
+    </form>
   </div>
 </main>
 
 <footer class="authFoot mono-label">
   <span>© 2026 MIRAGE XR BUILD &amp; TEST LAB</span>
-  <span>VERIFY · B-214</span>
+  <span>VERIFY · XR-128</span>
 </footer>
 
 <script src="/config.js"></script>
@@ -56,31 +70,77 @@
   var title = document.getElementById('vTitle');
   var msg = document.getElementById('vMsg');
   var go = document.getElementById('vGo');
+  var form = document.getElementById('vForm');
+  var err = document.getElementById('vErr');
   var token = new URLSearchParams(location.search).get('token') || '';
 
   function fail(text) {
     kick.textContent = 'VERIFICATION FAILED';
     title.textContent = 'Link not accepted';
     msg.textContent = text;
+    form.hidden = false;
+  }
+
+  function success(message) {
+    form.hidden = true;
+    kick.textContent = 'EMAIL VERIFIED';
+    title.textContent = 'You are verified';
+    msg.textContent = (message || 'Email verified.') + ' Next: sign in with your temporary password, then choose your own.';
+    go.hidden = false;
   }
 
   if (!token) {
-    fail('This link is missing its verification token. Open the link from your email exactly as it was sent.');
-    return;
+    kick.textContent = 'VERIFY YOUR EMAIL';
+    title.textContent = 'Verify your email';
+    msg.textContent = 'Open the link from your invitation — or enter your email and temporary password below.';
+    form.hidden = false;
+  } else {
+    mirageApi.fetch('/api/auth/verify-email?token=' + encodeURIComponent(token))
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) { fail(res.d.error || 'Verification failed. You can try your temporary password below.'); return; }
+        success(res.d.message);
+      })
+      .catch(function () {
+        fail('Could not reach the server. Check your connection — or verify with your temporary password below.');
+      });
   }
 
-  mirageApi.fetch('/api/auth/verify-email?token=' + encodeURIComponent(token))
-    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-    .then(function (res) {
-      if (!res.ok) { fail(res.d.error || 'Verification failed. Please contact the admin.'); return; }
-      kick.textContent = 'EMAIL VERIFIED';
-      title.textContent = 'You are verified';
-      msg.textContent = (res.d.message || 'Email verified.') + ' Next: sign in with your temporary password, then choose your own.';
-      go.hidden = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('vEmail').value.trim();
+    var pass = document.getElementById('vPass').value.trim();
+    err.classList.remove('is-on');
+    if (!email || !pass) {
+      err.textContent = 'Enter your email and temporary password.';
+      err.classList.add('is-on');
+      return;
+    }
+    var btn = document.getElementById('vSubmit');
+    btn.disabled = true;
+    btn.textContent = 'VERIFYING…';
+    mirageApi.fetch('/api/auth/verify-email', {
+      method: 'POST',
+      body: JSON.stringify({ email: email, password: pass }),
     })
-    .catch(function () {
-      fail('Could not reach the server. Check your connection and try again.');
-    });
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          err.textContent = res.d.error || 'Verification failed.';
+          err.classList.add('is-on');
+          return;
+        }
+        success(res.d.message);
+      })
+      .catch(function () {
+        err.textContent = 'Could not reach the server. Check your connection and try again.';
+        err.classList.add('is-on');
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Verify with temp password';
+      });
+  });
 })();
 </script>
 </body>

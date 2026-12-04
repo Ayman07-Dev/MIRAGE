@@ -235,6 +235,46 @@ router.get(
   })
 );
 
+/* In-person fallback: verify with the temporary password when the emailed
+   link never arrived (SMTP not configured) or the admin handed it over
+   directly. Only pending invitees can use this, and the invite must be
+   unexpired. Rate-limited by verifyLimiter. */
+router.post(
+  '/verify-email',
+  verifyLimiter,
+  ah(async (req, res) => {
+    const email = clean(req.body?.email).toLowerCase();
+    const password = clean(req.body?.password);
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and temporary password are required.' });
+    }
+    const { getDb } = await import('../database/firestore.js');
+    const snap = await getDb().collection('users').where('email', '==', email).limit(1).get();
+    if (snap.empty) return res.status(404).json({ error: 'No pending invitation for this email.' });
+    const doc = snap.docs[0];
+    const u = doc.data();
+    if (u.email_verified) {
+      return res.status(409).json({ error: 'This email is already verified — sign in instead.' });
+    }
+    if (!u.invite_token) {
+      return res.status(400).json({ error: 'No pending invitation for this email.' });
+    }
+    if (!u.invite_expires || new Date(u.invite_expires).getTime() < Date.now()) {
+      return res.status(410).json({ error: 'This invitation has expired. Ask the admin to send a new invite.' });
+    }
+    if (!u.password_hash || !bcrypt.compareSync(String(password), u.password_hash)) {
+      return res.status(401).json({ error: 'That temporary password is not correct.' });
+    }
+    await doc.ref.update({ email_verified: true, invite_token: null, invite_expires: null });
+    await logActivity(doc.id, 'Verified email address (temporary password)', 'user', doc.id);
+    res.json({
+      ok: true,
+      message: 'Email verified. Sign in with your temporary password, then choose your own.',
+      email: u.email,
+    });
+  })
+);
+
 router.get('/session', (req, res) => {
   if (!req.admin) return res.json({ authenticated: false, admin: null });
   res.json({ authenticated: true, admin: { id: req.admin.id, username: req.admin.username } });
