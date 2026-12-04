@@ -3,7 +3,7 @@
    The server-only secret is server/serviceAccountKey.json and is NEVER served. */
 
 window.FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyC2itMaGj55E3ZPgomk8gR_PEv0RBLPnxM',
+  apiKey: 'AIzaSyDOX21JF0hgBAZC9f5Nyk2Vz6JQPDUJNvk',
   authDomain: 'mirage-xr.firebaseapp.com',
   databaseURL: 'https://mirage-xr-default-rtdb.asia-southeast1.firebasedatabase.app',
   projectId: 'mirage-xr',

@@ -13,10 +13,18 @@
       "docs/**",
       "PROMPT.txt",
       "package.json",
-      "package-lock.json"
+      "package-lock.json",
+      "firestore.rules",
+      "database.rules.json"
     ],
     "cleanUrls": true,
     "trailingSlash": false
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "database": {
+    "rules": "database.rules.json"
   },
   "functions": {
     "source": "server",
