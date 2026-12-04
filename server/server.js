@@ -108,16 +108,6 @@ app.get('/auth.css', (_req, res) => res.sendFile(path.join(ROOT, 'auth.css')));
 app.get('/login.js', (_req, res) => res.sendFile(path.join(ROOT, 'login.js')));
 app.get('/portal.js', (_req, res) => res.sendFile(path.join(ROOT, 'portal.js')));
 
-/* ---------- Firebase client (config + bootstrap) ---------- */
-app.get('/firebase.src.js', (_req, res) => {
-  res.type('application/javascript');
-  res.sendFile(path.join(ROOT, 'firebase.src.js'));
-});
-app.get('/firebase.js', (_req, res) => {
-  res.type('application/javascript');
-  res.sendFile(path.join(ROOT, 'firebase.js'));
-});
-
 app.use((err, _req, res, _next) => {
   if (err?.type === 'entity.too.large') {
     return res.status(413).json({ error: 'Request payload is too large.' });

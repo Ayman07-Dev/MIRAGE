@@ -88,7 +88,6 @@ MIRAGE/
 ├── login.html / login.js # Glass access terminal
 ├── portal.html / portal.js # Member portal (roles, admin panel)
 ├── auth.css              # Glassmorphism system
-├── firebase.js           # Firebase client SDK bootstrap
 ├── firebase.json         # Hosting + functions config
 ├── docs/                 # Screenshots
 └── server/
