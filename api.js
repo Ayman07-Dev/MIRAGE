@@ -34,7 +34,10 @@
     if (opts.headers) for (k in opts.headers) headers[k] = opts.headers[k];
     var t = token();
     if (t) headers.Authorization = 'Bearer ' + t;
-    if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+    // JSON bodies arrive as strings; FormData must keep its own boundary.
+    if (typeof opts.body === 'string' && !headers['Content-Type']) {
+      headers['Content-Type'] = 'application/json';
+    }
     opts.headers = headers;
     if (!opts.credentials) opts.credentials = 'include';
     return fetch(BASE + path, opts);

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { listDocs, getDoc, addDoc, setDoc, delDoc, paginate } from '../database/firestore.js';
-import { requireAuth, logActivity } from '../middleware/auth.js';
+import { requirePerm, logActivity } from '../middleware/auth.js';
 import { clean, requireFields, isHttpUrl, limitOf, pageOf, ah } from '../middleware/validate.js';
 
 const router = Router();
@@ -59,7 +59,7 @@ router.get(
 
 router.post(
   '/',
-  requireAuth,
+  requirePerm('events'),
   ah(async (req, res) => {
     const { error, data } = valid(req.body);
     if (error) return res.status(400).json({ error });
@@ -67,14 +67,14 @@ router.post(
     const ts = new Date().toISOString();
     const row = await addDoc('events', { ...data, created_at: ts, updated_at: ts });
 
-    await logActivity(req.admin.id, 'Created Event', 'event', row.id);
+    await logActivity(req.user.id, 'Created Event', 'event', row.id);
     res.status(201).json(row);
   })
 );
 
 router.put(
   '/:id',
-  requireAuth,
+  requirePerm('events'),
   ah(async (req, res) => {
     const existing = await getDoc('events', req.params.id);
     if (!existing) return res.status(404).json({ error: 'Event not found.' });
@@ -84,19 +84,19 @@ router.put(
 
     const row = await setDoc('events', existing.id, { ...data, updated_at: new Date().toISOString() });
 
-    await logActivity(req.admin.id, 'Edited Event', 'event', existing.id);
+    await logActivity(req.user.id, 'Edited Event', 'event', existing.id);
     res.json(row);
   })
 );
 
 router.delete(
   '/:id',
-  requireAuth,
+  requirePerm('events'),
   ah(async (req, res) => {
     const existing = await getDoc('events', req.params.id);
     if (!existing) return res.status(404).json({ error: 'Event not found.' });
     await delDoc('events', existing.id);
-    await logActivity(req.admin.id, 'Deleted Event', 'event', existing.id);
+    await logActivity(req.user.id, 'Deleted Event', 'event', existing.id);
     res.json({ ok: true, id: existing.id });
   })
 );

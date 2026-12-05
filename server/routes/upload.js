@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { Router } from 'express';
 import multer from 'multer';
-import { requireAuth, logActivity } from '../middleware/auth.js';
+import { permsFor, logActivity } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -62,7 +62,24 @@ function sniff(buffer) {
   return null;
 }
 
-router.post('/', requireAuth, (req, res) => {
+/* Folder → required permission: events images need the events permission,
+   projects/team images need content. Any signed-in member may upload
+   nothing else. */
+function requireUploadPerm(req, res, next) {
+  if (!req.user) return res.status(401).json({ error: 'Authentication required.' });
+  const folder = req.query.folder;
+  if (!FOLDERS.includes(folder)) {
+    return res.status(400).json({ error: 'Unknown upload folder. Use ?folder=projects|events|team' });
+  }
+  const need = folder === 'events' ? 'events' : 'content';
+  const perms = req.user.permissions || permsFor(req.user);
+  if (!perms[need]) {
+    return res.status(403).json({ error: 'You do not have permission to upload images.' });
+  }
+  next();
+}
+
+router.post('/', requireUploadPerm, (req, res) => {
   upload.single('image')(req, res, (err) => {
     if (err) {
       return res.status(400).json({ error: err.message || 'Upload failed.' });
@@ -91,7 +108,7 @@ router.post('/', requireAuth, (req, res) => {
 
     const folder = path.basename(path.dirname(req.file.path));
     const url = `/uploads/${folder}/${req.file.filename}`;
-    logActivity(req.admin.id, 'Uploaded Image', folder, null);
+    logActivity(req.user.id, 'Uploaded Image', folder, null);
     res.status(201).json({ url, size: req.file.size, mime: detected });
   });
 });

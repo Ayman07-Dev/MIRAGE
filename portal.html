@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MIRAGE — Portal</title>
-<meta name="description" content="MIRAGE lab member portal.">
+<title>MIRAGE — Dashboard</title>
+<meta name="description" content="MIRAGE lab member dashboard.">
 <meta name="theme-color" content="#06060a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306060a'/%3E%3Cpath d='M12 44V20h7.5l12.5 15 12.5-15H52v24h-7V30.5L32 45 19 30.5V44z' fill='%23c8ff2e'/%3E%3Crect x='8' y='52' width='48' height='2' fill='%2335e7ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,11 +26,12 @@
     <svg viewBox="0 0 40 24" width="30" height="18"><path d="M2 22V2h5.4l8.6 11.4L24.6 2H30v20h-5V10.6L16 22 7.5 10.6V22z" fill="currentColor"/></svg>
   </span>
   <span>MIRAGE</span>
-  <small>MEMBER PORTAL</small>
+  <small id="topRole">MEMBER DASHBOARD</small>
   <span class="sp"></span>
   <a class="back" href="/">← Back to site</a>
 </header>
 
+<!-- first-login gate: verify email / set permanent password -->
 <div class="gate" id="pwGate" hidden>
   <div class="card gate__card">
     <div class="card__kick mono-label"><span id="gateKick">PASSWORD RESET REQUIRED</span><span>XR-128</span></div>
@@ -62,58 +63,308 @@
   </div>
 </div>
 
-<main class="authWrap">
-  <div class="card">
-    <div class="card__kick mono-label"><span id="portalKick">SESSION ACTIVE</span><span>XR-128</span></div>
-    <div class="who">
-      <span class="avatar" id="avatar" aria-hidden="true">?</span>
-      <div>
-        <h2 id="whoName">…</h2>
-        <span class="badge" id="whoRole">…</span>
-      </div>
-    </div>
-    <dl class="kv">
-      <div><dt>Username</dt><dd id="whoUser">…</dd></div>
-      <div><dt>Email</dt><dd id="whoEmail">…</dd></div>
-      <div><dt>Role</dt><dd id="whoRoleRow">…</dd></div>
-    </dl>
-    <p class="blurb" id="roleBlurb"></p>
-    <div class="btnrow">
-      <a class="btn btn--ghost" href="/">Back to site</a>
-      <button class="btn" type="button" id="logoutBtn">Log out</button>
-    </div>
-  </div>
+<div class="dash" id="dash" hidden>
 
-  <div class="card adminCard" id="adminCard" hidden>
-    <div class="card__kick mono-label"><span>FACULTY ACCESS</span><span>ROOT ONLY</span></div>
-    <h1>Add faculty</h1>
-    <p class="blurb">Invite a faculty member — they receive an email with a temporary password and a verification link, then set their own password.</p>
-    <form id="facForm" novalidate>
-      <div class="field">
-        <label for="facName">Full name</label>
-        <input id="facName" type="text" placeholder="Dr. Jane Smith" maxlength="80" autocomplete="name" required>
+  <!-- ═══════ sidebar ═══════ -->
+  <aside class="side">
+    <div class="side__me">
+      <span class="avatar" id="sideAvatar" aria-hidden="true">?</span>
+      <div class="side__id">
+        <strong id="sideName">…</strong>
+        <span class="badge" id="sideRole">…</span>
       </div>
-      <div class="field">
-        <label for="facEmail">Email address</label>
-        <input id="facEmail" type="email" placeholder="jane@college.edu" autocomplete="email" required>
+    </div>
+    <nav class="nav" id="nav" aria-label="Dashboard sections">
+      <button class="nav__btn is-on" type="button" data-sec="overview">◆ Overview</button>
+      <button class="nav__btn" type="button" data-sec="events" data-perm="events" hidden>◆ Events</button>
+      <button class="nav__btn" type="button" data-sec="people" data-perm="people" hidden>◆ People</button>
+      <button class="nav__btn" type="button" data-sec="profile">◆ Profile</button>
+    </nav>
+    <div class="side__foot">
+      <a class="btn btn--ghost" href="/">Back to site</a>
+      <button class="btn btn--ghost" type="button" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <!-- ═══════ main ═══════ -->
+  <main class="dashMain">
+
+    <!-- ── overview ── -->
+    <section class="sec" id="sec-overview">
+      <div class="sec__head">
+        <div>
+          <h1>Overview</h1>
+          <p class="blurb" id="ovBlurb">Welcome back.</p>
+        </div>
+        <span class="mono-label ovKick" id="ovKick">SESSION ACTIVE · XR-128</span>
       </div>
-      <p class="err" id="facErr"></p>
-      <p class="ok" id="facOk" hidden></p>
-      <div class="btnrow">
-        <button class="btn" type="submit" id="facSend">Send invite</button>
+
+      <div class="stats" id="ovStats" hidden>
+        <div class="stat"><b id="stEvents">–</b><span>Events</span></div>
+        <div class="stat"><b id="stUsers">–</b><span>Members</span></div>
+        <div class="stat"><b id="stProjects">–</b><span>Projects</span></div>
+        <div class="stat"><b id="stTeam">–</b><span>Team</span></div>
+        <div class="stat"><b id="stActivity">–</b><span>Activity entries</span></div>
+        <div class="stat"><b id="stBackup">–</b><span>Last backup</span></div>
       </div>
-    </form>
-    <p class="sub mono-label" id="facCount">FACULTY — 0</p>
-    <table class="ftab">
-      <thead>
-        <tr><th>Name</th><th>Email</th><th>Status</th><th>Joined</th></tr>
-      </thead>
-      <tbody id="facRows">
-        <tr><td colspan="4" class="ftab__empty">No faculty invited yet.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</main>
+
+      <div class="card" id="ovFeedCard" hidden>
+        <div class="card__kick mono-label"><span>RECENT ACTIVITY</span><span>ROOT ONLY</span></div>
+        <ul class="feed" id="ovFeed"></ul>
+      </div>
+
+      <div class="card" id="ovWelcome">
+        <div class="card__kick mono-label"><span id="ovWCk">WELCOME</span><span>XR-128</span></div>
+        <h1 id="ovWTitle">…</h1>
+        <p class="blurb" id="ovWMsg"></p>
+        <dl class="kv">
+          <div><dt>Username</dt><dd id="ovWUser">…</dd></div>
+          <div><dt>Email</dt><dd id="ovWEmail">…</dd></div>
+          <div><dt>Role</dt><dd id="ovWRole">…</dd></div>
+          <div><dt>Last sign-in</dt><dd id="ovWLast">…</dd></div>
+        </dl>
+        <div class="btnrow">
+          <button class="btn" type="button" data-go="profile">Personalise profile</button>
+          <button class="btn btn--ghost" type="button" data-go="events" id="ovGoEvents" hidden>Manage events</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── events ── -->
+    <section class="sec" id="sec-events" hidden>
+      <div class="sec__head">
+        <div>
+          <h1>Events</h1>
+          <p class="blurb">Add, edit and remove everything that appears on the public site’s events board.</p>
+        </div>
+        <button class="btn" type="button" id="evNew">＋ New event</button>
+      </div>
+
+      <div class="card" id="evFormCard" hidden>
+        <div class="card__kick mono-label"><span id="evFormKick">NEW EVENT</span><span>XR-128</span></div>
+        <form id="evForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="evName">Event name *</label>
+              <input id="evName" type="text" maxlength="120" placeholder="Open Lab Night" required>
+            </div>
+            <div class="field">
+              <label for="evDate">Date</label>
+              <input id="evDate" type="date">
+            </div>
+            <div class="field">
+              <label for="evTime">Time</label>
+              <input id="evTime" type="text" maxlength="40" placeholder="18:30 – 21:00">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="evLoc">Location</label>
+              <input id="evLoc" type="text" maxlength="120" placeholder="XR-128">
+            </div>
+            <div class="field">
+              <label for="evStatus">Status</label>
+              <select id="evStatus">
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="evImage">Image</label>
+              <div class="imgpick">
+                <input id="evImage" type="text" placeholder="https://… or upload">
+                <label class="btn btn--ghost imgpick__btn" title="Upload image">Upload
+                  <input type="file" id="evImageFile" accept="image/*" hidden>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="evReg">Registration URL</label>
+            <input id="evReg" type="text" maxlength="400" placeholder="https://… (optional)">
+          </div>
+          <div class="field">
+            <label for="evDesc">Description</label>
+            <textarea id="evDesc" rows="3" maxlength="2000" placeholder="What happens, who it’s for, what to bring…"></textarea>
+          </div>
+          <p class="err" id="evErr"></p>
+          <p class="ok" id="evOk" hidden></p>
+          <div class="btnrow">
+            <button class="btn" type="submit" id="evSave">Save event</button>
+            <button class="btn btn--ghost" type="button" id="evCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card__kick mono-label"><span>ALL EVENTS</span><span id="evCount">0</span></div>
+        <div class="tblwrap">
+          <table class="ftab">
+            <thead>
+              <tr><th>Event</th><th>Date</th><th>Where</th><th>Status</th><th class="ftab__act">Actions</th></tr>
+            </thead>
+            <tbody id="evRows">
+              <tr><td colspan="5" class="ftab__empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── people ── -->
+    <section class="sec" id="sec-people" hidden>
+      <div class="sec__head">
+        <div>
+          <h1>People</h1>
+          <p class="blurb">Add members, pick their role and decide exactly what they’re allowed to manage.</p>
+        </div>
+        <button class="btn" type="button" id="ppNew">＋ Add person</button>
+      </div>
+
+      <div class="card" id="ppFormCard" hidden>
+        <div class="card__kick mono-label"><span>ADD PERSON</span><span>XR-128</span></div>
+        <form id="ppForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="ppName">Full name *</label>
+              <input id="ppName" type="text" maxlength="80" placeholder="Dr. Jane Smith" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="ppEmail">Email *</label>
+              <input id="ppEmail" type="email" maxlength="254" placeholder="jane@college.edu" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="ppRole">Role</label>
+              <select id="ppRole">
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ppMode">Access</label>
+              <select id="ppMode">
+                <option value="invite">Invite by email (temp password)</option>
+                <option value="password">Set password now</option>
+                <option value="google">Google sign-in only</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="ppPasswordField" hidden>
+            <label for="ppPassword">Initial password</label>
+            <input id="ppPassword" type="text" maxlength="100" placeholder="at least 8 characters" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label>Permissions</label>
+            <div class="permcell permcell--form">
+              <label class="chk"><input type="checkbox" id="ppPE"> Manage events</label>
+              <label class="chk"><input type="checkbox" id="ppPP"> Manage people</label>
+              <label class="chk"><input type="checkbox" id="ppPC"> Manage content</label>
+            </div>
+            <small class="hint" id="ppPermHint">Defaults follow the chosen role — override them per person.</small>
+          </div>
+          <p class="err" id="ppErr"></p>
+          <p class="ok" id="ppOk" hidden></p>
+          <div class="btnrow">
+            <button class="btn" type="submit" id="ppSave">Add person</button>
+            <button class="btn btn--ghost" type="button" id="ppCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card__kick mono-label"><span>MEMBERS</span><span id="ppCount">0</span></div>
+        <div class="tblwrap">
+          <table class="ftab ptab">
+            <thead>
+              <tr><th>Member</th><th>Role</th><th>Status</th><th>Permissions</th><th class="ftab__act">Actions</th></tr>
+            </thead>
+            <tbody id="ppRows">
+              <tr><td colspan="5" class="ftab__empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── profile ── -->
+    <section class="sec" id="sec-profile" hidden>
+      <div class="sec__head">
+        <div>
+          <h1>Profile</h1>
+          <p class="blurb">Your name, picture and login details — change them any time.</p>
+        </div>
+      </div>
+
+      <div class="pfGrid">
+        <div class="card">
+          <div class="card__kick mono-label"><span>IDENTITY</span><span>XR-128</span></div>
+          <div class="who">
+            <span class="avatar avatar--lg" id="pfAvatar" aria-hidden="true">?</span>
+            <div class="who__meta">
+              <h2 id="pfWhoName">…</h2>
+              <span class="badge" id="pfWhoRole">…</span>
+              <div class="btnrow btnrow--tight">
+                <label class="btn btn--ghost pfPicBtn">Change picture
+                  <input type="file" id="pfPic" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                </label>
+                <button class="btn btn--ghost" type="button" id="pfPicClear" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+          <form id="pfForm" novalidate>
+            <div class="field">
+              <label for="pfName">Display name</label>
+              <input id="pfName" type="text" maxlength="80" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="pfUser">Username</label>
+              <input id="pfUser" type="text" maxlength="80" autocomplete="username">
+            </div>
+            <div class="field">
+              <label for="pfEmail">Email</label>
+              <input id="pfEmail" type="email" readonly>
+            </div>
+            <p class="err" id="pfErr"></p>
+            <p class="ok" id="pfOk" hidden></p>
+            <div class="btnrow">
+              <button class="btn" type="submit" id="pfSave">Save profile</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__kick mono-label"><span>PASSWORD</span><span>SECURE</span></div>
+          <form id="pwForm" novalidate>
+            <div class="field">
+              <label for="pwCur">Current password</label>
+              <input id="pwCur" type="password" autocomplete="current-password" placeholder="leave blank if you never set one">
+            </div>
+            <div class="field">
+              <label for="pwNew">New password</label>
+              <input id="pwNew" type="password" autocomplete="new-password" placeholder="at least 8 characters" minlength="8">
+            </div>
+            <div class="field">
+              <label for="pwNew2">Confirm new password</label>
+              <input id="pwNew2" type="password" autocomplete="new-password" placeholder="repeat it">
+            </div>
+            <p class="err" id="pwErr"></p>
+            <p class="ok" id="pwOk" hidden></p>
+            <div class="btnrow">
+              <button class="btn" type="submit" id="pwSave">Update password</button>
+            </div>
+          </form>
+          <dl class="kv" style="margin-top:1.5rem">
+            <div><dt>Role</dt><dd id="pfRole">…</dd></div>
+            <div><dt>Email verified</dt><dd id="pfVer">…</dd></div>
+            <div><dt>Last sign-in</dt><dd id="pfLast">…</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
 
 <footer class="authFoot mono-label">
   <span>© 2026 MIRAGE XR BUILD &amp; TEST LAB</span>

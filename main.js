@@ -629,3 +629,27 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 }));
 
 })();
+
+
+/* signed-in state: swap the login link for a dashboard link when signed in */
+(function () {
+  'use strict';
+  try {
+    if (!window.mirageApi || !mirageApi.token()) return;
+    mirageApi.fetch('/api/auth/me')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.authenticated) return;
+        document.querySelectorAll('a[href="/login"]').forEach(function (a) {
+          a.setAttribute('href', '/portal');
+          a.setAttribute('title', 'Open your dashboard');
+          if (a.classList.contains('btn')) {
+            a.textContent = 'Logged in';
+          } else {
+            a.innerHTML = '<span>06</span> Logged in';
+          }
+        });
+      })
+      .catch(function () { /* API unreachable - keep the login link */ });
+  } catch (e) { /* storage unavailable */ }
+})();

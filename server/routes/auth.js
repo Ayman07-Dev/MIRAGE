@@ -141,14 +141,18 @@ router.post(
     if (!email || payload.email_verified !== true) {
       return res.status(401).json({ error: 'Google account email is not verified.' });
     }
-    if (!isGoogleEmailAllowed(email)) {
-      return res.status(403).json({ error: 'This Google account is not authorized for MIRAGE. Ask the admin to add it.' });
-    }
 
     const { findUserByEmail, addDoc } = await import('../database/firestore.js');
     const adminEmail = (process.env.GOOGLE_ADMIN_EMAIL || '').toLowerCase();
     let user = await findUserByEmail(email);
     let created = false;
+
+    /* Allowlist: env list (GOOGLE_ADMIN_EMAIL / GOOGLE_ALLOWED_EMAILS) OR an
+       account the admin already created in the dashboard — the People section
+       is the source of truth for who may enter. */
+    if (!isGoogleEmailAllowed(email) && !user) {
+      return res.status(403).json({ error: 'This Google account is not authorized for MIRAGE. Ask the admin to add it.' });
+    }
 
     if (!user) {
       user = await addDoc('users', {
@@ -285,6 +289,86 @@ router.get('/me', (req, res) => {
   res.json({ authenticated: true, user: req.user });
 });
 
+/* ---------- profile personalisation: display name, username, avatar ---------- */
+const USERNAME_RE = /^[a-z0-9._@+-]{3,80}$/i;
+const AVATAR_RE = /^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i;
+const AVATAR_MAX = 400_000; // ~300 KB of image once base64-decoded
+
+router.post(
+  '/profile',
+  ah(async (req, res) => {
+    if (!req.user) return res.status(401).json({ error: 'Authentication required.' });
+
+    const name = clean(req.body?.name);
+    const username = clean(req.body?.username);
+    if (!name || name.length > 80) {
+      return res.status(400).json({ error: 'Display name must be 1–80 characters.' });
+    }
+    if (!USERNAME_RE.test(username)) {
+      return res.status(400).json({
+        error: 'Username must be 3–80 characters: letters, numbers and . _ + - @ only.',
+      });
+    }
+
+    const { getDoc, setDoc } = await import('../database/firestore.js');
+    const me = await getDoc('users', req.user.id);
+    if (!me) return res.status(401).json({ error: 'Account not found.' });
+
+    const patch = { name, username };
+
+    // Uniqueness — username doubles as a login identifier, so it must not
+    // collide with anyone else's username or email.
+    const changed =
+      String(username).toLowerCase() !== String(me.username || '').toLowerCase();
+    if (changed) {
+      const { getDb } = await import('../database/firestore.js');
+      const col = getDb().collection('users');
+      for (const value of [username, username.toLowerCase()]) {
+        let snap = await col.where('username', '==', value).limit(1).get();
+        if (!snap.empty && snap.docs[0].id !== me.id) {
+          return res.status(409).json({ error: 'That username is already taken.' });
+        }
+        snap = await col.where('email', '==', value.toLowerCase()).limit(1).get();
+        if (!snap.empty && snap.docs[0].id !== me.id) {
+          return res.status(409).json({ error: 'That username belongs to another member’s email.' });
+        }
+      }
+    }
+
+    if (req.body && Object.prototype.hasOwnProperty.call(req.body, 'avatar')) {
+      const avatar = req.body.avatar;
+      if (avatar === null || avatar === '') {
+        patch.avatar = null;
+      } else if (typeof avatar !== 'string' || avatar.length > AVATAR_MAX || !AVATAR_RE.test(avatar)) {
+        return res.status(400).json({
+          error: 'Profile picture must be a PNG, JPEG, WebP or GIF image under 300 KB.',
+        });
+      } else {
+        patch.avatar = avatar;
+      }
+    }
+
+    const row = await setDoc('users', me.id, patch);
+    await logActivity(req.user.id, 'Updated profile', 'user', me.id);
+    res.json({
+      ok: true,
+      message: 'Profile updated.',
+      user: {
+        id: row.id,
+        username: row.username,
+        name: row.name,
+        email: row.email || null,
+        role: row.role,
+        avatar: row.avatar || null,
+        emailVerified: !!row.email_verified,
+        mustChangePassword: !!row.must_change_password,
+        permissions: req.user.permissions,
+        last_login: row.last_login || null,
+      },
+    });
+  })
+);
+
 router.post(
   '/change-password',
   ah(async (req, res) => {
@@ -299,10 +383,16 @@ router.post(
     }
 
     if (req.admin) {
+      const { getDoc } = await import('../database/firestore.js');
+      const row = await getDoc('users', req.admin.id);
       const current = clean(req.body?.currentPassword);
-      if (!current) return res.status(400).json({ error: 'Current password is required.' });
-      const check = await verifyPassword(req.admin.username, current);
-      if (!check) return res.status(401).json({ error: 'Current password is incorrect.' });
+      // A Google-created admin may have no password yet — then there is
+      // nothing to verify against and the current password is optional.
+      if (row && row.password_hash) {
+        if (!current) return res.status(400).json({ error: 'Current password is required.' });
+        const check = await verifyPassword(req.admin.username, current);
+        if (!check) return res.status(401).json({ error: 'Current password is incorrect.' });
+      }
       await updatePassword(req.admin.id, next);
       await logActivity(req.admin.id, 'Changed password', 'auth', req.admin.id);
       return res.json({ ok: true, message: 'Password updated successfully.' });

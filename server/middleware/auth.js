@@ -6,6 +6,42 @@ import { getDb } from '../database/firestore.js';
 export const SESSION_COOKIE = 'mirage_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;
 export const PORTAL_ROLES = ['admin', 'student', 'faculty'];
+export const PERMISSION_KEYS = ['events', 'people', 'content'];
+
+/* Permission model — each role has defaults; a user doc may carry an
+   explicit `permissions` object that overrides them key by key.
+   Admins always hold every permission (so an admin can never lock
+   themselves out of the dashboard). */
+const ROLE_PERMISSIONS = {
+  admin: { events: true, people: true, content: true },
+  faculty: { events: true, people: false, content: true },
+  student: { events: false, people: false, content: false },
+};
+
+export function permsFor(user) {
+  const role = (user && user.role) || 'student';
+  if (role === 'admin') return { events: true, people: true, content: true };
+  const base = ROLE_PERMISSIONS[role] || ROLE_PERMISSIONS.student;
+  const over = user && user.permissions && typeof user.permissions === 'object' ? user.permissions : {};
+  const out = {};
+  for (const key of PERMISSION_KEYS) {
+    out[key] = typeof over[key] === 'boolean' ? over[key] : base[key];
+  }
+  return out;
+}
+
+/* Guard for routes that manage something (events, people, content…).
+   Any authenticated member passes 401; lacking the permission → 403. */
+export function requirePerm(key) {
+  return (req, res, next) => {
+    if (!req.user) return res.status(401).json({ error: 'Authentication required.' });
+    const perms = req.user.permissions || permsFor(req.user);
+    if (!perms[key]) {
+      return res.status(403).json({ error: 'You do not have permission to manage that.' });
+    }
+    next();
+  };
+}
 
 const now = () => new Date().toISOString();
 
@@ -118,6 +154,9 @@ export async function attachSession(req, _res, next) {
         role: 'admin',
         emailVerified: true,
         mustChangePassword: false,
+        avatar: admin.avatar || null,
+        permissions: null,
+        last_login: admin.last_login || null,
       };
     } else if (s.userId) {
       const user = await findUser(s.userId);
@@ -130,10 +169,14 @@ export async function attachSession(req, _res, next) {
         role: user.role,
         emailVerified: !!user.email_verified,
         mustChangePassword: !!user.must_change_password,
+        avatar: user.avatar || null,
+        permissions: user.permissions || null,
+        last_login: user.last_login || null,
       };
     } else {
       return next();
     }
+    req.user.permissions = permsFor(req.user);
     req.cookies = { ...(req.cookies || {}), [SESSION_COOKIE]: token };
   } catch (err) {
     console.error('[auth] session lookup failed:', err.message);

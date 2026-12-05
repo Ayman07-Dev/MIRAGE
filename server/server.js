@@ -20,6 +20,7 @@ const eventRoutes = (await import('./routes/events.js')).default;
 const teamRoutes = (await import('./routes/team.js')).default;
 const uploadRoutes = (await import('./routes/upload.js')).default;
 const adminRoutes = (await import('./routes/admin.js')).default;
+const peopleRoutes = (await import('./routes/people.js')).default;
 
 try {
   await initFirestore();
@@ -85,6 +86,7 @@ app.use('/api/events', eventRoutes);
 app.use('/api/team', teamRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/people', peopleRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 
