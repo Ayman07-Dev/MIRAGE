@@ -24,7 +24,7 @@
   function inviteCard(d) {
     const box = document.createElement('span');
     box.style.cssText =
-      'display:block;border:1px solid rgba(200,255,46,.45);background:rgba(200,255,46,.06);padding:.8rem;margin-top:.5rem;border-radius:8px';
+      'display:block;border:1px solid rgba(var(--acid-rgb),.45);background:rgba(var(--acid-rgb),.06);padding:.8rem;margin-top:.5rem;border-radius:8px';
     const line = (html, style) => {
       const s = document.createElement('span');
       s.style.cssText = 'display:block;' + (style || '');
@@ -32,7 +32,7 @@
       box.appendChild(s);
       return s;
     };
-    line('// NO EMAIL SENT — SHARE THESE DIRECTLY', 'font-size:.68rem;letter-spacing:.14em;color:#c8ff2e');
+    line('// NO EMAIL SENT — SHARE THESE DIRECTLY', 'font-size:.68rem;letter-spacing:.14em;color:var(--acid)');
     line(esc(d.message), 'margin-top:.5rem;font-size:.78rem;line-height:1.6');
 
     if (d.devPassword) {
@@ -41,7 +41,7 @@
       pwRow.style.cssText = 'display:flex;gap:.6rem;align-items:center;margin-top:.3rem;flex-wrap:wrap';
       const pw = document.createElement('code');
       pw.textContent = d.devPassword;
-      pw.style.cssText = 'font-size:1.05rem;letter-spacing:.08em;color:#c8ff2e;font-weight:700';
+      pw.style.cssText = 'font-size:1.05rem;letter-spacing:.08em;color:var(--acid);font-weight:700';
       const cpw = document.createElement('button');
       cpw.type = 'button';
       cpw.className = 'btn btn--ghost';
@@ -64,7 +64,7 @@
       vRow.style.cssText = 'display:flex;gap:.6rem;align-items:center;margin-top:.3rem;flex-wrap:wrap';
       const v = document.createElement('code');
       v.textContent = d.verifyUrl;
-      v.style.cssText = 'font-size:.68rem;word-break:break-all;color:#35e7ff';
+      v.style.cssText = 'font-size:.68rem;word-break:break-all;color:var(--cyan)';
       const cv = document.createElement('button');
       cv.type = 'button';
       cv.className = 'btn btn--ghost';
@@ -642,7 +642,7 @@
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#06060a';
+          ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#06060a';
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
           resolve(canvas.toDataURL('image/jpeg', 0.85));

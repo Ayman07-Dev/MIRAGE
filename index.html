@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MIRAGE</title>
 <meta name="description" content="MIRAGE is a student-run XR build-and-test lab for AR, VR and MR development — plus a build row, a device wall and a motion lab. Room XR-128.">
-<meta name="theme-color" content="#06060a">
+<meta name="theme-color" content="#0a0714">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2306060a'/%3E%3Cpath d='M12 44V20h7.5l12.5 15 12.5-15H52v24h-7V30.5L32 45 19 30.5V44z' fill='%23c8ff2e'/%3E%3Crect x='8' y='52' width='48' height='2' fill='%2335e7ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<script>
+/* apply saved theme before first paint — no flash of the wrong palette */
+(function(){try{var t=localStorage.getItem('mirage_theme');if(t==='heat')t='violet';if(t!=='violet'&&t!=='signal'&&t!=='daylight')t='violet';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','violet');}})();
+</script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Google Analytics 4 (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TGGNL89FL8"></script>
@@ -50,6 +55,7 @@
   </defs>
 </svg>
 
+<div class="bgwash" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="scanlines" aria-hidden="true"></div>
 <div class="scrollbar-progress" aria-hidden="true"><i></i></div>
@@ -78,6 +84,7 @@
 
     <div class="nav__right">
       <span class="status" id="statusPill"><i class="dot"></i><b data-status-text>LAB OPEN</b></span>
+      <span class="themeSlot" data-theme-slot></span>
       <a href="/login" class="btn btn--sm">Log in / Sign up</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
@@ -92,6 +99,7 @@
     <a href="#events" data-nav><span>04</span> Events</a>
     <a href="#join" data-nav><span>05</span> Join</a>
     <a href="/login"><span>06</span> Log in</a>
+    <div class="drawer__theme"><span class="themeSlot" data-theme-slot></span></div>
   </div>
   <div class="drawer__foot">
     <span>MON–SAT 09:30–17:30</span>
@@ -110,16 +118,16 @@
     <span></span><span></span><span></span><span></span>
   </div>
   <div class="hero__motes" aria-hidden="true">
-    <span style="--mx:8%;--my:30%;--ms:3px;--md:11s;--mdl:-2s;--mc:#c8ff2e"></span>
-    <span style="--mx:18%;--my:65%;--ms:2px;--md:14s;--mdl:-9s;--mc:#edeae2;--mo:.5"></span>
-    <span style="--mx:30%;--my:22%;--ms:2px;--md:9s;--mdl:-5s;--mc:#35e7ff"></span>
-    <span style="--mx:42%;--my:72%;--ms:3px;--md:13s;--mdl:-7s;--mc:#c8ff2e;--mo:.6"></span>
-    <span style="--mx:55%;--my:28%;--ms:2px;--md:16s;--mdl:-11s;--mc:#edeae2;--mo:.45"></span>
-    <span style="--mx:63%;--my:60%;--ms:4px;--md:10s;--mdl:-4s;--mc:#35e7ff;--mo:.7"></span>
-    <span style="--mx:74%;--my:24%;--ms:2px;--md:12s;--mdl:-8s;--mc:#c8ff2e"></span>
-    <span style="--mx:84%;--my:55%;--ms:3px;--md:15s;--mdl:-6s;--mc:#edeae2;--mo:.5"></span>
-    <span style="--mx:90%;--my:78%;--ms:2px;--md:9.5s;--mdl:-3s;--mc:#ff2d7a;--mo:.6"></span>
-    <span style="--mx:12%;--my:82%;--ms:2px;--md:13.5s;--mdl:-10s;--mc:#35e7ff"></span>
+    <span style="--mx:8%;--my:30%;--ms:3px;--md:11s;--mdl:-2s;--mc:var(--acid)"></span>
+    <span style="--mx:18%;--my:65%;--ms:2px;--md:14s;--mdl:-9s;--mc:var(--paper);--mo:.5"></span>
+    <span style="--mx:30%;--my:22%;--ms:2px;--md:9s;--mdl:-5s;--mc:var(--cyan)"></span>
+    <span style="--mx:42%;--my:72%;--ms:3px;--md:13s;--mdl:-7s;--mc:var(--acid);--mo:.6"></span>
+    <span style="--mx:55%;--my:28%;--ms:2px;--md:16s;--mdl:-11s;--mc:var(--paper);--mo:.45"></span>
+    <span style="--mx:63%;--my:60%;--ms:4px;--md:10s;--mdl:-4s;--mc:var(--cyan);--mo:.7"></span>
+    <span style="--mx:74%;--my:24%;--ms:2px;--md:12s;--mdl:-8s;--mc:var(--acid)"></span>
+    <span style="--mx:84%;--my:55%;--ms:3px;--md:15s;--mdl:-6s;--mc:var(--paper);--mo:.5"></span>
+    <span style="--mx:90%;--my:78%;--ms:2px;--md:9.5s;--mdl:-3s;--mc:var(--mag);--mo:.6"></span>
+    <span style="--mx:12%;--my:82%;--ms:2px;--md:13.5s;--mdl:-10s;--mc:var(--cyan)"></span>
   </div>
 
   <div class="hero__inner">
@@ -163,7 +171,7 @@
   <div aria-hidden="true">
     <span class="coin-wrap coin-wrap--a">
       <svg class="coin" viewBox="0 0 12 12" width="46" height="46">
-        <g fill="#ffb020">
+        <g fill="var(--amber)">
           <rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="8" height="1"/>
           <rect x="1" y="2" width="10" height="1"/><rect x="0" y="3" width="12" height="6"/>
           <rect x="1" y="9" width="10" height="1"/><rect x="2" y="10" width="8" height="1"/>
@@ -175,7 +183,7 @@
     </span>
     <span class="coin-wrap coin-wrap--b">
       <svg class="coin" viewBox="0 0 12 12" width="38" height="38">
-        <g fill="#35e7ff">
+        <g fill="var(--cyan)">
           <rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="8" height="1"/>
           <rect x="1" y="2" width="10" height="1"/><rect x="0" y="3" width="12" height="6"/>
           <rect x="1" y="9" width="10" height="1"/><rect x="2" y="10" width="8" height="1"/>
@@ -654,6 +662,7 @@
 
 <script src="config.js"></script>
 <script src="/api.js"></script>
+<script src="theme.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

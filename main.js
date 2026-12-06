@@ -172,8 +172,17 @@ if (FINE && !REDUCED){
 /* ─────────────────────────────────────────────
    5c · PIXEL FX — cursor trail, click bursts, PRESS START
    ───────────────────────────────────────────── */
-const PIX_COLORS = ['#c8ff2e', '#35e7ff', '#ff2d7a', '#edeae2', '#ffb020'];
+/* read the live palette so particle FX track the active theme */
+function pixPalette(){
+  const cs = getComputedStyle(document.documentElement);
+  const g = n => (cs.getPropertyValue(n) || '').trim();
+  return [g('--acid'), g('--cyan'), g('--mag'), g('--paper'), g('--amber')]
+    .filter(Boolean);
+}
+let PIX_COLORS = pixPalette();
 const randPix = () => PIX_COLORS[(Math.random() * PIX_COLORS.length) | 0];
+/* re-sample whenever the theme changes */
+document.addEventListener('mirage:theme', () => { PIX_COLORS = pixPalette(); });
 
 function burst(x, y){
   if (REDUCED) return;
@@ -469,6 +478,22 @@ if (form){
   const F  = () => (0.99 * w) / 13;    // horizontal focal spread
   const CX = () => w / 2;
 
+  /* sample the live palette so the grid tracks the active theme */
+  const hexRgb = hex => {
+    const v = (hex || '').trim().replace('#', '');
+    if (v.length !== 6) return '255,255,255';
+    const n = parseInt(v, 16);
+    return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+  };
+  let PAL = { acid: '200,255,46', cyan: '53,231,255', mag: '255,45,122', ink: '6,6,10' };
+  function samplePalette(){
+    const cs = getComputedStyle(document.documentElement);
+    const g = n => hexRgb(cs.getPropertyValue(n));
+    PAL = { acid: g('--acid'), cyan: g('--cyan'), mag: g('--mag'), ink: g('--ink') };
+  }
+  samplePalette();
+  document.addEventListener('mirage:theme', samplePalette);
+
   const py = z => K() / z;
   const px = (wx, z) => CX() + (wx * F()) / z;
 
@@ -488,9 +513,9 @@ if (form){
 
     /* horizon glow */
     const glow = ctx.createLinearGradient(0, 0, 0, h * 0.34);
-    glow.addColorStop(0,   'rgba(53,231,255,.30)');
-    glow.addColorStop(.28, 'rgba(255,45,122,.10)');
-    glow.addColorStop(1,   'rgba(53,231,255,0)');
+    glow.addColorStop(0,   `rgba(${PAL.cyan},.30)`);
+    glow.addColorStop(.28, `rgba(${PAL.mag},.10)`);
+    glow.addColorStop(1,   `rgba(${PAL.cyan},0)`);
     ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h * 0.34);
@@ -510,7 +535,7 @@ if (form){
         const [x, y] = wobble(raw[0], raw[1], t);
         s === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(53,231,255,.18)';
+      ctx.strokeStyle = `rgba(${PAL.cyan},.18)`;
       ctx.stroke();
     }
 
@@ -529,21 +554,21 @@ if (form){
         const [x, y] = wobble(raw[0], raw[1], t);
         s === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = `rgba(200,255,46,${a.toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${PAL.acid},${a.toFixed(3)})`;
       ctx.lineWidth = u < 0.22 ? 1.5 : 1;
       ctx.stroke();
     }
 
     /* ── fade top into the page / settle bottom ── */
     const top = ctx.createLinearGradient(0, 0, 0, h * 0.34);
-    top.addColorStop(0, 'rgba(6,6,10,.97)');
-    top.addColorStop(1, 'rgba(6,6,10,0)');
+    top.addColorStop(0, `rgba(${PAL.ink},.97)`);
+    top.addColorStop(1, `rgba(${PAL.ink},0)`);
     ctx.fillStyle = top;
     ctx.fillRect(0, 0, w, h * 0.34);
 
     const bot = ctx.createLinearGradient(0, h * 0.36, 0, h);
-    bot.addColorStop(0, 'rgba(6,6,10,0)');
-    bot.addColorStop(1, 'rgba(6,6,10,.96)');
+    bot.addColorStop(0, `rgba(${PAL.ink},0)`);
+    bot.addColorStop(1, `rgba(${PAL.ink},.96)`);
     ctx.fillStyle = bot;
     ctx.fillRect(0, h * 0.36, w, h * 0.64);
   }
