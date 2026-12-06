@@ -95,9 +95,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 app.get('/', (_req, res) => res.sendFile(path.join(ROOT, 'index.html')));
 app.get('/styles.css', (_req, res) => res.sendFile(path.join(ROOT, 'styles.css')));
-app.get('/themes.css', (_req, res) => res.sendFile(path.join(ROOT, 'themes.css')));
 app.get('/main.js', (_req, res) => res.sendFile(path.join(ROOT, 'main.js')));
-app.get('/theme.js', (_req, res) => res.sendFile(path.join(ROOT, 'theme.js')));
 
 /* ---------- member login + portal (static) ---------- */
 app.get('/config.js', (_req, res) => {

@@ -3,14 +3,23 @@
    ═══════════════════════════════════════════════════════════ */
 :root{
   --ink:#06060a;
+  --ink-rgb:6,6,10;
+  --ink-4:#12121d;
   --paper:#edeae2;
+  --paper-rgb:237,234,226;
   --muted:#9b978d;
-  --dim:#6a675f;
+  --dim:#7c7c8a;
   --line:rgba(var(--paper-rgb),.14);
   --line-2:rgba(var(--paper-rgb),.07);
   --acid:#c8ff2e;
+  --acid-rgb:200,255,46;
   --cyan:#35e7ff;
+  --cyan-rgb:53,231,255;
   --mag:#ff2d7a;
+  --mag-rgb:255,45,122;
+  --on-fill:#05050a;
+  --on-fill-rgb:5,5,10;
+  --ph:#4b4b56;
   --role:var(--acid);
   --glass:rgba(255,255,255,.045);
   --glass-2:rgba(255,255,255,.075);

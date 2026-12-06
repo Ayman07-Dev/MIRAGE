@@ -172,7 +172,7 @@ if (FINE && !REDUCED){
 /* ─────────────────────────────────────────────
    5c · PIXEL FX — cursor trail, click bursts, PRESS START
    ───────────────────────────────────────────── */
-/* read the live palette so particle FX track the active theme */
+/* read the palette so particle FX match the design tokens */
 function pixPalette(){
   const cs = getComputedStyle(document.documentElement);
   const g = n => (cs.getPropertyValue(n) || '').trim();
@@ -181,8 +181,6 @@ function pixPalette(){
 }
 let PIX_COLORS = pixPalette();
 const randPix = () => PIX_COLORS[(Math.random() * PIX_COLORS.length) | 0];
-/* re-sample whenever the theme changes */
-document.addEventListener('mirage:theme', () => { PIX_COLORS = pixPalette(); });
 
 function burst(x, y){
   if (REDUCED) return;
@@ -478,7 +476,7 @@ if (form){
   const F  = () => (0.99 * w) / 13;    // horizontal focal spread
   const CX = () => w / 2;
 
-  /* sample the live palette so the grid tracks the active theme */
+  /* sample the palette so the grid matches the design tokens */
   const hexRgb = hex => {
     const v = (hex || '').trim().replace('#', '');
     if (v.length !== 6) return '255,255,255';
@@ -492,7 +490,6 @@ if (form){
     PAL = { acid: g('--acid'), cyan: g('--cyan'), mag: g('--mag'), ink: g('--ink') };
   }
   samplePalette();
-  document.addEventListener('mirage:theme', samplePalette);
 
   const py = z => K() / z;
   const px = (wx, z) => CX() + (wx * F()) / z;

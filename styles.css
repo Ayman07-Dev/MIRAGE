@@ -9,11 +9,13 @@
   --ink-2:    #0a0a11;
   --ink-3:    #0e0e17;
   --ink-4:    #12121d;
+  --ink-rgb:  6,6,10;
 
   /* type */
   --paper:    #edeae2;
+  --paper-rgb:237,234,226;
   --muted:    #8b8b95;
-  --dim:      #5c5c67;
+  --dim:      #7c7c8a;
 
   /* lines */
   --line:     rgba(var(--paper-rgb),.13);
@@ -24,6 +26,15 @@
   --cyan:     #35e7ff;
   --mag:      #ff2d7a;
   --amber:    #ffb020;
+  --acid-rgb: 200,255,46;
+  --cyan-rgb: 53,231,255;
+  --mag-rgb:  255,45,122;
+  --amber-rgb:255,176,32;
+
+  /* text that sits ON an accent fill */
+  --on-fill:    #05050a;
+  --on-fill-rgb:5,5,10;
+  --ph:         #4b4b56;
 
   --spectrum: linear-gradient(90deg,var(--acid) 0%,var(--cyan) 48%,var(--mag) 100%);
 
